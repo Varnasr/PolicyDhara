@@ -25,6 +25,9 @@ const closingSoonIds = new Set(getClosingSoonDrafts(7).map(p => p.id));
 const fmtD = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 const sessions = parl.sessions;
 const bills = parl.bills_tracker;
+const sitting = (parl as any).current_sitting as
+  | { title: string; start: string; end: string; as_of: string; status: string; summary: string; items: string[]; sources: { label: string; url: string }[] }
+  | undefined;
 const history = parl.historical_productivity;
 
 const totalDaysSat = sessions.reduce((s, sess) => s + (sess.days_sat || 0), 0);
@@ -46,6 +49,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
   'Referred to JPC': { bg: 'var(--type-notification-bg)', text: 'var(--ink-warn)' },
   'Referred to Standing Committee': { bg: 'var(--type-notification-bg)', text: 'var(--ink-warn)' },
   'Pending in Lok Sabha': { bg: 'var(--color-bg-alt)', text: 'var(--color-text-muted)' },
+  'Introduced in Lok Sabha': { bg: 'var(--color-bg-alt)', text: 'var(--color-text)' },
   'Passed in Lok Sabha': { bg: 'var(--type-scheme-bg)', text: 'var(--ink-good)' },
   'Enacted': { bg: 'var(--type-announcement-bg)', text: 'var(--type-announcement)' },
 };
@@ -56,6 +60,24 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     <p class="page-subtitle">
       {parl.lok_sabha.current}th Lok Sabha. Speaker: {parl.lok_sabha.speaker}. In office since {new Date(parl.lok_sabha.term_start).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
     </p>
+
+    {sitting && (
+      <section class="sitting-notice" aria-labelledby="sitting-title">
+        <p class="sitting-kicker">Sitting in progress, as of {fmtD(sitting.as_of)}</p>
+        <h3 id="sitting-title">{sitting.title}</h3>
+        <p class="sitting-dates">{fmtD(sitting.start)} to {fmtD(sitting.end)}</p>
+        <p>{sitting.summary}</p>
+        <ul>
+          {sitting.items.map((i: string) => <li>{i}</li>)}
+        </ul>
+        <p class="sitting-status">{sitting.status}</p>
+        <p class="sitting-sources">
+          Sources: {sitting.sources.map((s: { label: string; url: string }, n: number) => (
+            <>{n > 0 && '; '}<a href={s.url} rel="noopener noreferrer">{s.label}</a></>
+          ))}
+        </p>
+      </section>
+    )}
 
     {/* Overview stats */}
     <div class="parl-stats">
@@ -452,6 +474,20 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     z-index: 1;
     color: var(--color-text);
   }
+  .sitting-notice {
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent-fill);
+    background: var(--color-bg-alt);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+    color: var(--color-text);
+  }
+  .sitting-notice h3 { margin: 0 0 var(--space-xs); }
+  .sitting-notice ul { padding-left: 1.25rem; }
+  .sitting-notice li { margin-bottom: var(--space-sm); }
+  .sitting-kicker, .sitting-dates, .sitting-sources { color: var(--color-text-muted); font-size: 0.9rem; margin: 0 0 var(--space-xs); }
+  .sitting-status { font-weight: 600; }
+  .sitting-notice a { text-decoration: underline; }
   .session-note {
     font-size: 0.6875rem;
     color: var(--color-text-dim);
