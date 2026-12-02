@@ -3,8 +3,8 @@
     "description": "Parliamentary committee reports scraped from sansad.in",
     "source": "https://sansad.in",
     "attribution": "Inspired by https://github.com/pranaykotas/parliamentwatch",
-    "last_updated": "2026-12-01",
-    "total_reports": 1036,
+    "last_updated": "2026-12-02",
+    "total_reports": 1038,
     "total_committees": 16,
     "lok_sabha": 18
   },
@@ -91,7 +91,7 @@
       "key": "water_resources",
       "name": "Water Resources",
       "sector": "Water & Sanitation",
-      "report_count": 11
+      "report_count": 13
     },
     {
       "key": "railways",
@@ -14488,6 +14488,34 @@
       }
     ],
     "water_resources": [
+      {
+        "committee_key": "water_resources",
+        "committee_name": "Water Resources",
+        "sector": "Water & Sanitation",
+        "report_number": 13,
+        "title": "Thirteenth Report (Hindi and English versions) on Action Taken by the Government on the Observations / Recommendations contained in the Eleventh Report on  'Demands for Grants' (2026-27) of the Ministry of Jal Shakti - Department of Water Resources, River Development & Ganga Rejuvenation.",
+        "presented_in_ls": "30-Nov-2026",
+        "laid_in_rs": "02-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Water Resources/18_Water_Resources_13.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Water Resources/18_Water_Resources_13(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "water_resources",
+        "committee_name": "Water Resources",
+        "sector": "Water & Sanitation",
+        "report_number": 12,
+        "title": "Twelfth Report (Hindi and English versions) on Action Taken by the Government on the Observations / Recommendations contained in the Tenth Report on  'Demands for Grants' (2026-27) of the Ministry of Jal Shakti - Department of Drinking Water and Sanitation. ",
+        "presented_in_ls": "30-Nov-2026",
+        "laid_in_rs": "02-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Water Resources/18_Water_Resources_12.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Water Resources/18_Water_Resources_12(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "water_resources",
         "committee_name": "Water Resources",
