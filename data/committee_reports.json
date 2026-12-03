@@ -3,8 +3,8 @@
     "description": "Parliamentary committee reports scraped from sansad.in",
     "source": "https://sansad.in",
     "attribution": "Inspired by https://github.com/pranaykotas/parliamentwatch",
-    "last_updated": "2026-12-02",
-    "total_reports": 1038,
+    "last_updated": "2026-12-03",
+    "total_reports": 1040,
     "total_committees": 16,
     "lok_sabha": 18
   },
@@ -43,7 +43,7 @@
       "key": "energy",
       "name": "Energy",
       "sector": "Energy",
-      "report_count": 75
+      "report_count": 76
     },
     {
       "key": "agriculture",
@@ -67,7 +67,7 @@
       "key": "coal",
       "name": "Coal, Mines and Steel",
       "sector": "Energy",
-      "report_count": 29
+      "report_count": 30
     },
     {
       "key": "social_justice",
@@ -1232,6 +1232,20 @@
       }
     ],
     "coal": [
+      {
+        "committee_key": "coal",
+        "committee_name": "Coal, Mines and Steel",
+        "sector": "Energy",
+        "report_number": 30,
+        "title": "Thirtieth Report on 'Role of Coal and Lignite Companies towards Aatmanirbhar Bharat' pertaining to Ministry of Coal",
+        "presented_in_ls": "03-Dec-2026",
+        "laid_in_rs": "03-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Coal, Mines and Steel/18_Coal_Mines_and_Steel_30.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Coal, Mines and Steel/18_Coal_Mines_and_Steel_30(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "coal",
         "committee_name": "Coal, Mines and Steel",
@@ -2986,6 +3000,20 @@
       }
     ],
     "energy": [
+      {
+        "committee_key": "energy",
+        "committee_name": "Energy",
+        "sector": "Energy",
+        "report_number": 14,
+        "title": "Report on Action Taken by the Government on Observations/Recommendations contained in the Eleventh Report \"Demands for Grants (2026-27) of the Ministry of Power\".",
+        "presented_in_ls": "03-Dec-2026",
+        "laid_in_rs": "03-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Energy/18_Energy_14.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Energy/18_Energy_14(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "energy",
         "committee_name": "Energy",
@@ -14310,8 +14338,8 @@
         "sector": "Housing",
         "report_number": 13,
         "title": "Thirteenth Report of the Standing Committee on Housing and Urban Affairs (2025-26) on the subject, ‘Census Criteria for Defining Urban Areas’.",
-        "presented_in_ls": null,
-        "laid_in_rs": null,
+        "presented_in_ls": "03-Dec-2026",
+        "laid_in_rs": "02-Dec-2026",
         "presented_to_speaker": "25-Sep-2026",
         "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Housing and Urban Affairs/18_Housing_and_Urban_Affairs_13.pdf?source=app",
         "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Housing and Urban Affairs/18_Housing_and_Urban_Affairs_13(hindi).pdf?source=app",
