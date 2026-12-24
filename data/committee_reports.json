@@ -4,7 +4,7 @@
     "source": "https://sansad.in",
     "attribution": "Inspired by https://github.com/pranaykotas/parliamentwatch",
     "last_updated": "2026-12-24",
-    "total_reports": 1046,
+    "total_reports": 1049,
     "total_committees": 16,
     "lok_sabha": 18
   },
@@ -79,7 +79,7 @@
       "key": "labour",
       "name": "Labour, Textiles and Skill Development",
       "sector": "Labour & Employment",
-      "report_count": 20
+      "report_count": 23
     },
     {
       "key": "housing",
@@ -12894,6 +12894,48 @@
       }
     ],
     "labour": [
+      {
+        "committee_key": "labour",
+        "committee_name": "Labour, Textiles and Skill Development",
+        "sector": "Labour & Employment",
+        "report_number": 23,
+        "title": "‘Challenges/Opportunities in the Wool Sector' pertaining to the Ministry of Textiles.",
+        "presented_in_ls": "22-Dec-2026",
+        "laid_in_rs": "22-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Labour, Textiles and Skill Development/18_Labour_Textiles_and_Skill_Development_23.pdf?source=app",
+        "pdf_url_hindi": null,
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "labour",
+        "committee_name": "Labour, Textiles and Skill Development",
+        "sector": "Labour & Employment",
+        "report_number": 22,
+        "title": "Action taken by the Government on the Observations/Recommendations of the Committee contained in their \r\nSeventeenth Report (Eighteenth Lok Sabha) on ‘Demands for Grants (2026-27)’ of the Ministry of Skill Development and Entrepreneurship. ",
+        "presented_in_ls": "22-Dec-2026",
+        "laid_in_rs": "22-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Labour, Textiles and Skill Development/18_Labour_Textiles_and_Skill_Development_22.pdf?source=app",
+        "pdf_url_hindi": null,
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "labour",
+        "committee_name": "Labour, Textiles and Skill Development",
+        "sector": "Labour & Employment",
+        "report_number": 21,
+        "title": "Action Taken by the Government on the Observations/Recommendations of the Committee contained in their Fifteenth Report (Eighteenth Lok Sabha) on ‘Demands for Grants (2026-27)’ of the Ministry of Labour and Employment.",
+        "presented_in_ls": "22-Dec-2026",
+        "laid_in_rs": "22-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Labour, Textiles and Skill Development/18_Labour_Textiles_and_Skill_Development_21.pdf?source=app",
+        "pdf_url_hindi": null,
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "labour",
         "committee_name": "Labour, Textiles and Skill Development",
