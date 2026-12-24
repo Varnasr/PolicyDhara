@@ -25,9 +25,8 @@ const closingSoonIds = new Set(getClosingSoonDrafts(7).map(p => p.id));
 const fmtD = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 const sessions = parl.sessions;
 const bills = parl.bills_tracker;
-const sitting = (parl as any).current_sitting as
-  | { title: string; start: string; end: string; as_of: string; concluded?: boolean; status: string; summary: string; items: string[]; sources: { label: string; url: string }[] }
-  | undefined;
+type SittingNotice = { title: string; start: string; end: string; as_of: string; kicker: string; status: string; summary: string; items: string[]; sources: { label: string; url: string }[] };
+const sittingNotices = [(parl as any).winter_session, (parl as any).current_sitting].filter(Boolean) as SittingNotice[];
 const history = parl.historical_productivity;
 
 const totalDaysSat = sessions.reduce((s, sess) => s + (sess.days_sat || 0), 0);
@@ -61,15 +60,17 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
       {parl.lok_sabha.current}th Lok Sabha. Speaker: {parl.lok_sabha.speaker}. In office since {new Date(parl.lok_sabha.term_start).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
     </p>
 
-    {sitting && (
-      <section class="sitting-notice" aria-labelledby="sitting-title">
-        <p class="sitting-kicker">{sitting.concluded ? `Special sitting concluded ${fmtD(sitting.end)}. Record as of ${fmtD(sitting.as_of)}` : `Sitting in progress, as of ${fmtD(sitting.as_of)}`}</p>
-        <h3 id="sitting-title">{sitting.title}</h3>
+    {sittingNotices.map((sitting, idx) => (
+      <section class="sitting-notice" aria-labelledby={`sitting-title-${idx}`}>
+        <p class="sitting-kicker">{sitting.kicker}</p>
+        <h3 id={`sitting-title-${idx}`}>{sitting.title}</h3>
         <p class="sitting-dates">{fmtD(sitting.start)} to {fmtD(sitting.end)}</p>
         <p>{sitting.summary}</p>
-        <ul>
-          {sitting.items.map((i: string) => <li>{i}</li>)}
-        </ul>
+        {sitting.items.length > 0 && (
+          <ul>
+            {sitting.items.map((i: string) => <li>{i}</li>)}
+          </ul>
+        )}
         <p class="sitting-status">{sitting.status}</p>
         <p class="sitting-sources">
           Sources: {sitting.sources.map((s: { label: string; url: string }, n: number) => (
@@ -77,7 +78,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
           ))}
         </p>
       </section>
-    )}
+    ))}
 
     {/* Overview stats */}
     <div class="parl-stats">

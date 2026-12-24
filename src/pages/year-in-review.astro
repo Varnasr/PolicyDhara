@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import { getParliamentData, getBudgetData, getAllPolicies, getKind, KIND_LABELS } from '../lib/data';
+import { getAllEvidence, VERDICT_LABELS, DESIGN_LABELS } from '../lib/evidence';
+import type { Verdict } from '../lib/evidence';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+const YEAR = '2026';
+
+const fmtD = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const fmtDM = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : '';
+const crore = (n: number) => `Rs ${(n / 100000).toLocaleString('en-IN', { maximumFractionDigits: 2 })} lakh crore`;
+const pctChange = (a: number, b: number) => ((a - b) / b) * 100;
+
+/* Parliament: every sitting that began in the year. */
+const parl = getParliamentData();
+const sessions = parl.sessions.filter(s => s.start.startsWith(YEAR));
+const sitting = (parl as any).current_sitting as { title: string; start: string; end: string; summary: string } | undefined;
+const winter = (parl as any).winter_session as { start: string; end: string; summary: string } | undefined;
+const sittingDays = sessions.reduce((n, s) => n + (s.days_sat || 0), 0);
+const pendingBills = parl.bills_tracker.total_pending;
+
+/* Budget: the 2026-27 Budget Estimate against the 2025-26 Revised Estimate. */
+const fiscal = getBudgetData().fiscal_summary;
+const be = fiscal.find(f => f.year === '2026-27' && f.type === 'BE');
+const re = fiscal.find(f => f.year === '2025-26' && f.type === 'RE');
+
+/* Evidence file. */
+const cases = getAllEvidence();
+const verdicts: Verdict[] = ['worked', 'mixed', 'did-not-work'];
+const byVerdict = (v: Verdict) => cases.filter(c => c.verdict === v).length;
+const designs = [...new Set(cases.map(c => c.design))];
+const areaCounts = Object.entries(
+  cases.reduce((m: Record<string, number>, c) => { m[c.area] = (m[c.area] || 0) + 1; return m; }, {})
+).sort((a, b) => b[1] - a[1]);
+
+/* The tracker. Its archive is a rolling window, so the count starts at its
+   earliest dated record of the year and says so on the page. */
+const inYear = getAllPolicies().filter(p => p.date && p.date.startsWith(YEAR));
+const firstDate = inYear.map(p => p.date as string).sort()[0];
+const kindCounts = Object.entries(
+  inYear.reduce((m: Record<string, number>, p) => { const k = getKind(p); m[k] = (m[k] || 0) + 1; return m; }, {})
+).sort((a, b) => b[1] - a[1]);
+const sourceCounts = Object.entries(
+  inYear.reduce((m: Record<string, number>, p) => { const s = p.source_name || p.source_short; m[s] = (m[s] || 0) + 1; return m; }, {})
+).sort((a, b) => b[1] - a[1]).slice(0, 6);
+---
+<Base title={`${YEAR} in review`} description={`Parliament, the Union Budget and the evidence on Indian policy in ${YEAR}, with every figure taken from the data this site holds.`}>
+  <div class="yir-wrap">
+    <p class="yir-eyebrow">Year in review</p>
+    <h1 class="page-title">{YEAR} in review</h1>
+    <p class="page-subtitle">
+      Parliament, the Union Budget, the evidence on what works and what the tracker recorded.
+      Figures come from the datasets behind this site and each section names its source.
+    </p>
+
+    <aside class="yir-scope" aria-label="What this page covers">
+      <p>
+        Parliament and the Budget cover the whole year. The tracker's archive holds a rolling window of records,
+        so its section starts on {fmtD(firstDate)} and does not describe earlier months.
+      </p>
+    </aside>
+
+    <section class="yir-section" aria-labelledby="yir-parl">
+      <h2 id="yir-parl">Parliament</h2>
+      <p class="yir-lede">
+        The Lok Sabha sat for {sittingDays} days across the Budget and Monsoon sessions and was recalled for a special sitting in December.
+        The two sessions used very different shares of their scheduled time.
+      </p>
+      <div class="yir-cards">
+        {sessions.map(s => (
+          <article class="yir-card">
+            <h3>{s.type}</h3>
+            <p class="yir-dates">{fmtD(s.start)} to {fmtD(s.end)}</p>
+            <dl class="yir-facts">
+              <div><dt>Sitting days</dt><dd>{s.days_sat ?? 'Not given'}</dd></div>
+              <div><dt>Scheduled time used</dt><dd>{s.productivity_pct === null || s.productivity_pct === undefined ? 'Not given' : `${s.productivity_pct}%`}</dd></div>
+              {s.bills_passed !== null && s.bills_passed !== undefined && <div><dt>Bills passed</dt><dd>{s.bills_passed}</dd></div>}
+            </dl>
+            <ul>
+              {s.key_events.map((e: string) => <li>{e}</li>)}
+            </ul>
+          </article>
+        ))}
+        {sitting && (
+          <article class="yir-card">
+            <h3>Special sitting</h3>
+            <p class="yir-dates">{fmtD(sitting.start)} to {fmtD(sitting.end)}</p>
+            <p>{sitting.summary}</p>
+          </article>
+        )}
+      </div>
+      <p class="yir-note">
+        Source: PRS Legislative Research Vital Stats notes and the Lok Sabha and Rajya Sabha records, as held on the
+        <a href={`${base}parliament/`}>Parliament tracker</a>. "Scheduled time used" is the share of its scheduled time the Lok Sabha functioned.
+        {pendingBills} Bills were pending at the end of the Monsoon Session.
+      </p>
+    </section>
+
+    <section class="yir-section" aria-labelledby="yir-delim">
+      <h2 id="yir-delim">Delimitation, from defeat in April to enactment in December</h2>
+      <p class="yir-lede">
+        The year's main constitutional change went through two attempts.
+      </p>
+      <ol class="yir-timeline">
+        <li><span class="yir-when">April</span> The Lok Sabha voted down the Constitution (131st Amendment) Bill, 298 members for and 230 against, in the Budget Session.</li>
+        <li><span class="yir-when">30 November</span> Three new Bills were introduced: the Constitution (132nd Amendment) Bill, the Delimitation (Second) Bill and the Union Territories Laws (Amendment) Second Bill. The April Bills were withdrawn.</li>
+        <li><span class="yir-when">1 December</span> The Lok Sabha passed the Constitution Amendment Bill, 363 votes to 166, with one abstention.</li>
+        <li><span class="yir-when">3 December</span> The Rajya Sabha passed the package.</li>
+        <li><span class="yir-when">10 December</span> At least half the States, 14 of 28, completed ratification.</li>
+        <li><span class="yir-when">12 December</span> The President gave assent. The three measures are the Constitution (One Hundred and Seventh Amendment) Act, the Delimitation (Second) Act and the Union Territories Laws (Amendment) Second Act, 2026.</li>
+      </ol>
+      <p>
+        The amendment allows a Lok Sabha of up to 850 members, raises each State's and Union Territory's seats by 50% and keeps each State's share at its 1971 census proportion until 2051.
+        Women's reservation takes effect after the first delimitation under the amendment. The Acts come into force on dates the Central Government notifies,
+        and a Delimitation Commission is constituted by notification after the Delimitation (Second) Act comes into force.
+      </p>
+      <p class="yir-note">
+        Sources: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350310">PIB, 16 December 2026</a> (passage, ratification, assent, provisions);
+        <a href="https://www.thehindu.com/news/national/delimitation-bill-passes-the-lok-sabha-test-with-a-363-166-vote-margin/article71766537.ece">The Hindu, 2 December 2026</a> (Lok Sabha vote);
+        <a href="https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026">PRS</a> (Bill analysis). The April vote is from the PRS Vital Stats note for the Budget Session.
+        The full record is on the <a href={`${base}parliament/`}>Parliament tracker</a>.
+      </p>
+    </section>
+
+    {be && re && (
+      <section class="yir-section" aria-labelledby="yir-budget">
+        <h2 id="yir-budget">Union Budget 2026-27</h2>
+        <p class="yir-lede">
+          The Budget Estimate for 2026-27 puts total expenditure at {crore(be.total_expenditure)}, which is {pctChange(be.total_expenditure, re.total_expenditure).toFixed(1)}% above the 2025-26 Revised Estimate.
+        </p>
+        <dl class="yir-stats">
+          <div><dt>Capital expenditure</dt><dd>{crore(be.capital_expenditure)}</dd><dd class="yir-sub">{pctChange(be.capital_expenditure, re.capital_expenditure).toFixed(1)}% above the 2025-26 Revised Estimate</dd></div>
+          <div><dt>Revenue expenditure</dt><dd>{crore(be.revenue_expenditure)}</dd><dd class="yir-sub">{pctChange(be.revenue_expenditure, re.revenue_expenditure).toFixed(1)}% above the 2025-26 Revised Estimate</dd></div>
+          <div><dt>Fiscal deficit</dt><dd>{be.fiscal_deficit_pct_gdp}% of GDP</dd><dd class="yir-sub">{re.fiscal_deficit_pct_gdp}% in the 2025-26 Revised Estimate</dd></div>
+        </dl>
+        <p class="yir-note">
+          Source: Budget at a Glance 2026-27 (indiabudget.gov.in). These are estimates and not outturns. Ministry and scheme allocations are on the <a href={`${base}budget/`}>Budget page</a>.
+        </p>
+      </section>
+    )}
+
+    <section class="yir-section" aria-labelledby="yir-evidence">
+      <h2 id="yir-evidence">What the evidence says</h2>
+      <p class="yir-lede">
+        The <a href={`${base}evidence/`}>evidence file</a> holds {cases.length} Indian interventions with a published evaluation.
+        {byVerdict('worked')} worked on the outcome they targeted, {byVerdict('mixed')} gave mixed results and {byVerdict('did-not-work')} did not work.
+      </p>
+      <ul class="yir-bars" aria-label="Cases by verdict">
+        {verdicts.map(v => (
+          <li>
+            <span class="yir-bar-label">{VERDICT_LABELS[v]}</span>
+            <span class="yir-bar" style={`width: ${(byVerdict(v) / cases.length) * 100}%`} aria-hidden="true"></span>
+            <span class="yir-bar-n">{byVerdict(v)}</span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        By study design: {designs.map(d => `${DESIGN_LABELS[d] || d} ${cases.filter(c => c.design === d).length}`).join(', ')}.
+        {areaCounts[0][0]} has the most cases, {areaCounts[0][1]} of {cases.length}.
+      </p>
+      <p class="yir-note">
+        A verdict follows one rule, shown on the evidence page: it reflects the outcome the intervention targeted, as the published study reports it. It is a summary of a study, and a different outcome or a later study can change the reading.
+      </p>
+    </section>
+
+    <section class="yir-section" aria-labelledby="yir-tracker">
+      <h2 id="yir-tracker">What the tracker recorded</h2>
+      <p class="yir-lede">
+        From {fmtD(firstDate)} the tracker recorded {inYear.length.toLocaleString('en-IN')} documents from official, research and media sources.
+      </p>
+      <ul class="yir-split">
+        {kindCounts.map(([k, n]) => (
+          <li><span>{KIND_LABELS[k as keyof typeof KIND_LABELS] ?? k}</span><strong>{n.toLocaleString('en-IN')}</strong></li>
+        ))}
+      </ul>
+      <p>
+        The largest sources by document count were {sourceCounts.map(([s, n]) => `${s} (${n})`).join(', ')}.
+      </p>
+      <p class="yir-note">
+        A count of documents says how much a source publishes and says little about how much it matters. Browse them on the <a href={`${base}policies/`}>policy tracker</a>.
+      </p>
+    </section>
+
+    <section class="yir-section" aria-labelledby="yir-next">
+      <h2 id="yir-next">Open at the end of the year</h2>
+      <ul class="yir-open">
+        <li>The three delimitation Acts take effect on dates the Central Government notifies. The PIB note of 16 December gives no commencement date.</li>
+        {winter && <li>The Winter Session is scheduled for {fmtDM(winter.start)} to {fmtDM(winter.end)}, with 8 items of government business tentatively identified, 7 legislative and 1 financial (PIB, 20 December). Its outcome falls after this page's record.</li>}
+        <li>The Delimitation Commission is constituted only after the Delimitation (Second) Act comes into force, and redrawing of constituencies follows its work.</li>
+        <li>The Foreign Contribution (Regulation) Amendment Bill, 2026 was referred to a Joint Parliamentary Committee in the Monsoon Session.</li>
+        <li>{pendingBills} Bills were pending in Parliament at the end of the Monsoon Session.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .yir-wrap { padding: var(--space-xl) 0; max-width: 60rem; }
+  .yir-eyebrow { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-weight: 600; margin: 0 0 var(--space-xs); }
+  .yir-scope { border-left: 4px solid var(--color-accent-fill); background: var(--color-bg-alt); padding: var(--space-md) var(--space-lg); margin: var(--space-lg) 0; color: var(--color-text); }
+  .yir-scope p { margin: 0; }
+  .yir-section { margin: var(--space-2xl, 3rem) 0; }
+  .yir-section h2 { border-top: 2px solid var(--color-text); padding-top: var(--space-md); margin-bottom: var(--space-sm); }
+  .yir-lede { font-size: 1.0625rem; max-width: 46rem; }
+  .yir-note { color: var(--color-text-muted); font-size: 0.9rem; max-width: 46rem; }
+  .yir-note a, .yir-section p a, .yir-lede a { text-decoration: underline; }
+  .yir-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-md); margin: var(--space-lg) 0; }
+  .yir-card { border: 1px solid var(--color-border); background: var(--color-bg-white); padding: var(--space-lg); color: var(--color-text); }
+  .yir-card h3 { margin: 0 0 var(--space-xs); }
+  .yir-dates { color: var(--color-text-muted); font-size: 0.9rem; margin: 0 0 var(--space-sm); }
+  .yir-card ul { padding-left: 1.1rem; margin: var(--space-sm) 0 0; font-size: 0.9375rem; }
+  .yir-card li { margin-bottom: var(--space-xs); }
+  .yir-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: var(--space-sm); margin: var(--space-sm) 0; }
+  .yir-facts dt, .yir-stats dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+  .yir-facts dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .yir-timeline { list-style: none; padding: 0; margin: var(--space-lg) 0; border-left: 2px solid var(--color-border); }
+  .yir-timeline li { padding: 0 0 var(--space-md) var(--space-lg); position: relative; }
+  .yir-timeline li::before { content: ''; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px; background: var(--color-accent-fill); }
+  .yir-when { display: block; font-weight: 700; color: var(--color-text); }
+  .yir-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-md); margin: var(--space-lg) 0; }
+  .yir-stats > div { border: 1px solid var(--color-border); padding: var(--space-md); background: var(--color-bg-white); }
+  .yir-stats dd { margin: 0; font-size: 1.375rem; font-weight: 700; color: var(--color-text); }
+  .yir-stats .yir-sub { font-size: 0.875rem; font-weight: 400; color: var(--color-text-muted); }
+  .yir-bars { list-style: none; padding: 0; margin: var(--space-md) 0; max-width: 32rem; }
+  .yir-bars li { display: grid; grid-template-columns: 9rem 1fr 2rem; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs); }
+  .yir-bar { display: block; height: 0.875rem; background: var(--color-accent-fill); min-width: 2px; }
+  .yir-bar-n { font-weight: 700; text-align: right; }
+  .yir-split { list-style: none; padding: 0; margin: var(--space-md) 0; max-width: 28rem; }
+  .yir-split li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding: var(--space-xs) 0; }
+  .yir-open { padding-left: 1.25rem; max-width: 46rem; }
+  .yir-open li { margin-bottom: var(--space-sm); }
+  @media (max-width: 520px) { .yir-bars li { grid-template-columns: 7rem 1fr 2rem; } }
+</style>
