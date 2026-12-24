@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "Indian Parliament session data for the 18th Lok Sabha: sittings, share of scheduled Lok Sabha time used, bills and key events, from PRS Legislative Research Vital Stats notes and the Lok Sabha and Rajya Sabha records",
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-24",
     "source": "PRS Legislative Research, Vital Stats notes for each session; PIB year-end review 2024; Rajya Sabha resume of the 265th session",
     "note": "'productivity_pct' is the share of its scheduled time that the Lok Sabha functioned, as PRS reports it, and can exceed 100. A null means the source note does not give the figure."
   },
@@ -143,24 +143,6 @@
         "introduced": "2026-03-25",
         "status": "Referred to JPC",
         "sector": "Finance"
-      },
-      {
-        "name": "Constitution (132nd Amendment) Bill, 2026 (delimitation and women's reservation)",
-        "introduced": "2026-11-30",
-        "status": "Introduced in Lok Sabha",
-        "sector": "Governance & Reform"
-      },
-      {
-        "name": "Delimitation (Second) Bill, 2026",
-        "introduced": "2026-11-30",
-        "status": "Introduced in Lok Sabha",
-        "sector": "Governance & Reform"
-      },
-      {
-        "name": "Union Territories Laws (Amendment) Second Bill, 2026",
-        "introduced": "2026-11-30",
-        "status": "Introduced in Lok Sabha",
-        "sector": "Governance & Reform"
       }
     ]
   },
@@ -201,27 +183,34 @@
     "title": "Special sitting on delimitation and women's reservation",
     "start": "2026-11-30",
     "end": "2026-12-03",
-    "as_of": "2026-12-01",
-    "status": "In progress. The Lok Sabha vote on the Constitution (132nd Amendment) Bill was scheduled for 4 p.m. on 1 December 2026 and is not recorded here.",
-    "summary": "Both Houses had been adjourned on 13 August without being prorogued. The government called them back for a special sitting: the Lok Sabha from 30 November, the Rajya Sabha from 2 December, both ending on 3 December. No Winter Session has been announced.",
+    "as_of": "2026-12-24",
+    "concluded": true,
+    "status": "Concluded. Both Houses passed the Bills, at least half the States ratified the amendment and the President gave assent on 12 December 2026. As of the PIB note of 16 December 2026, the three Acts come into force on dates the Central Government notifies.",
+    "summary": "Both Houses had been adjourned on 13 August without being prorogued. The government called them back for a special sitting from 30 November to 3 December. The Lok Sabha passed the three Bills on 1 December and the Rajya Sabha on 3 December. No Winter Session has been announced.",
     "items": [
       "On 30 November 2026 three Bills were introduced in the Lok Sabha: the Constitution (132nd Amendment) Bill, the Delimitation (Second) Bill and the Union Territories Laws (Amendment) Second Bill. The three Bills of April 2026 were withdrawn the same day. The Constitution (131st Amendment) Bill had been defeated in the Lok Sabha in April.",
-      "The Constitution Amendment Bill raises the Lok Sabha and every State and UT Assembly by 50%, freezes each state's share of Lok Sabha seats at the 1971 census proportions until 2051, redraws constituencies inside each state on the latest published census (2011), and brings women's reservation into effect after the first delimitation instead of after the 2027 census.",
-      "PRS compares the 824-seat result with an allocation on projected 2027 population: Uttar Pradesh would get 120 seats against 137, Bihar 60 against 75, Tamil Nadu 59 against 43 and Kerala 30 against 21. These rest on the National Commission on Population's 2020 projections, not on census counts.",
-      "The Lok Sabha debate ran until 1 a.m. on 1 December, with 14 hours allotted. The Opposition objected that old census data could affect SC and ST representation, that the exercise risks gerrymandering, and that an 850-seat House is arbitrary."
+      "The Lok Sabha passed the Constitution Amendment Bill on 1 December 2026 by 363 votes to 166, with one member abstaining. The Hindu reports that this cleared the two-thirds requirement by 10 votes and that the government had 298 votes in April. The Rajya Sabha passed it on 3 December. PIB records that the required one-half of the States, 14 of 28, completed ratification on 10 December and that the President gave assent on 12 December. The measures are now the Constitution (One Hundred and Seventh Amendment) Act, the Delimitation (Second) Act and the Union Territories Laws (Amendment) Second Act, all 2026.",
+      "The amendment allows a Lok Sabha of up to 850 members, raises the seats of each State and UT by 50% and keeps each state's share of Lok Sabha seats at its 1971 census proportion until 2051. Odisha's 21 seats become 32, in PIB's example. Constituencies are redrawn inside each state on the latest published census. Women's reservation takes effect after the first delimitation under the amendment.",
+      "After the Delimitation (Second) Act comes into force, the Central Government constitutes a Delimitation Commission by notification. The present Lok Sabha and State Assemblies continue with their existing constituencies until they are dissolved.",
+      "PRS compares the 824-seat result with an allocation on projected 2027 population: Uttar Pradesh would get 120 seats against 137, Bihar 60 against 75, Tamil Nadu 59 against 43 and Kerala 30 against 21. These figures rest on the National Commission on Population's 2020 projections and use no census count.",
+      "In the Lok Sabha debate, which ran until 1 a.m. on 1 December, the Opposition objected that old census data could affect SC and ST representation, that the exercise risks gerrymandering, and that an 850-seat House is arbitrary."
     ],
     "sources": [
       {
+        "label": "PIB, 16 December 2026: Delimitation and Women's Reservation, frequently asked questions",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350310"
+      },
+      {
+        "label": "The Hindu, 2 December 2026: Lok Sabha passes the Bill 363 to 166",
+        "url": "https://www.thehindu.com/news/national/delimitation-bill-passes-the-lok-sabha-test-with-a-363-166-vote-margin/article71766537.ece"
+      },
+      {
+        "label": "PRS: The Constitution (132nd Amendment) Bill, 2026",
+        "url": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026"
+      },
+      {
         "label": "PRS: The Delimitation (Second) Bill, 2026",
         "url": "https://prsindia.org/billtrack/the-delimitation-second-bill-2026"
-      },
-      {
-        "label": "The Hindu, 26 November 2026: special sitting announced",
-        "url": "https://www.thehindu.com/news/national/government-to-reconvene-parliament-from-november-30-to-december-3-kiren-rijiju/article71747089.ece"
-      },
-      {
-        "label": "The Hindu live blog, 30 November 2026",
-        "url": "https://www.thehindu.com/news/national/delimitation-bill-special-parliament-session-live-updates-november-30-2026/article71759548.ece"
       }
     ]
   }
