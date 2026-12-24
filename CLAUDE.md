@@ -2,8 +2,8 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Indian government scheme tracker. Astro, static output, 2,459 pages (2,424 plus the 34 evidence cases and
-their index), with a Pagefind search index built after the pages.
+Indian government scheme tracker. Astro, static output, 2,460 pages (2,424 plus the 34 evidence cases and
+their index, and the year in review), with a Pagefind search index built after the pages.
 
 ## Commands
 
@@ -24,7 +24,7 @@ sixteen files; an empty or missing one means the site ships with a search box
 that finds nothing, and nothing errors.
 
 Check both numbers after any build that matters: the page count, currently
-2,459, and the presence of the index.
+2,460, and the presence of the index.
 
 ## The September 2026 dependency upgrade
 
@@ -47,7 +47,7 @@ Pagefind index built both times, and `npm audit` from 5 vulnerabilities to 0.
 ## Watch out for
 
 - **`npm audit` matters more here than in most repositories**, because Astro
-  ships the whole rendering path and this site has 2,459 pages of it. Read the
+  ships the whole rendering path and this site has 2,460 pages of it. Read the
   advisory rather than the count: a critical that only affects server-rendered
   output matters less on a prerendered site than a high that affects the build,
   which is why the AVIF one was the reason to move.
@@ -207,3 +207,33 @@ showed one (a link in the sources page explainer); it was fixed and the pages
 that share the rule were rechecked clean, but no full run followed it. The
 audit script lived in the session scratchpad, so rerun axe over a changed page
 rather than trusting this paragraph.
+
+## Parliament notices, the year in review, and the build-time override
+
+`data/parliament_sessions.json` carries two notice blocks the Parliament page prints above its statistics:
+`current_sitting` (the special sitting of 30 November to 3 December 2026, now a concluded record) and
+`winter_session` (21 to 30 December 2026, from the PIB note of 20 December). Each has its own `kicker`, `status`,
+`summary`, `items` and `sources`, and the page prints whatever is there. They are deliberately not entries in
+`sessions[]`: the headline "Scheduled Time Used" reads the last entry's `productivity_pct`, and a sitting still in
+progress has none. A notice goes stale without any commit, and the 1 December version of the special sitting said
+"no Winter Session has been announced" three weeks before a Winter Session began, so re-read both blocks against
+PIB and PRS after every sitting and bump `metadata.last_updated`. Bills that have become Acts leave
+`key_pending_bills`, as the page's own attribution line says. A vote count or an assent date goes in only when a
+primary source (PIB, the Gazette, a PRS bill page) or a named newspaper states it; an aggregator's figure does not.
+
+`/year-in-review/` computes its Parliament, Budget, evidence and tracker figures from the data files. The delimitation timeline and the Winter Session line are hand-written from PIB, The Hindu and PRS, with the sources printed beside them. Its tracker section starts at the earliest
+dated 2026 record in `policies.json`, because that archive is a rolling window of 2,000 records (it began on
+8 September 2026 when the page was written) and a count of it describes the window and not the year. Parliament,
+the Budget and the evidence file cover the whole year. Change the `YEAR` constant, and re-read the hand-written
+delimitation timeline against its sources, when the next year's version is made.
+
+`package.json` carries `overrides` for `css-select`, `css-what` and `domutils`. Astro 7.5.3 pins svgo 4.1.0, which
+pulls versions of those three that `npm audit` rates high (denial of service on deeply nested documents). The fix npm
+offers is a downgrade to Astro 5. The override takes css-select 7, css-what 8.1 and domutils 4.1, and svgo's
+optimisation was run against a test SVG afterwards. Remove the override when a release of svgo depends on the patched
+versions.
+
+The `Tests` workflow fails with no jobs on every pull request opened by the update workflow, and has done since at
+least 25 November 2026. It passes on pushes and on Dependabot pull requests. The cause was not established: the
+update workflow merges and deletes the branch within seconds, which may leave the run with nothing to check out. The
+gate that matters is `pytest tests/` inside `update-policies.yml`, which runs before the merge.
