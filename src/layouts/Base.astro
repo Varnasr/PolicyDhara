@@ -20,7 +20,7 @@ const title = props.title ?? props.frontmatter?.title ?? 'PolicyDhara';
 const description = props.description ?? props.frontmatter?.description
   ?? `PolicyDhara is an open-source tracker of Indian development policies across ${sectorCount} sectors, made by ImpactMojo.`;
 const { ogImage } = props;
-const siteTitle = `${title} | PolicyDhara`;
+const siteTitle = title === 'PolicyDhara' ? 'PolicyDhara | Tracking Indian development policy' : `${title} | PolicyDhara`;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
 const canonicalUrl = Astro.url.href;
