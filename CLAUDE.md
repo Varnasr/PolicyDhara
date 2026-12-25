@@ -182,6 +182,17 @@ subject to the per-source cap, so a filter like this is what keeps a chatty feed
 the archive. After a change that makes many old records new, run the refresh by hand with
 `quiet` on so the alert steps stay silent.
 
+**Office business is not kept (25 December 2026).** Official pages list tenders, vacancies,
+staff transfers, seniority lists, money-market auctions, greeting banners and, twice, a defaced
+page ("Hacked by ..."). `is_housekeeping` in `scripts/housekeeping.py` drops them at fetch and
+from the stored archive, 346 of 1,700 official records on the day it was written, and every one of
+those titles was read. It is applied to official sources only. The old word list in
+`scrape_dated_links` covered four sources; every feed and scraper passes through this one.
+Staff words (recruitment, appointment, promotion) do not drop a title that names a rule, scheme, draft
+or amendment, because recruitment rules are an instrument. Read every title it removes before
+widening it: `tests/test_housekeeping.py` holds the cases on both sides. The archive shrinks by more
+than the filter removes, because news is capped at a share of the total.
+
 ## Writing check
 
 `scripts/check_copy.py` is a ratchet over the prose a reader sees (pages,
