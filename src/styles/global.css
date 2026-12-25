@@ -188,9 +188,7 @@ a:hover { color: var(--color-accent-hover); }
 /* ── Layout ──────────────────────────────────────────────────── */
 
 .container {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--im-edge, clamp(16px, 3vw, 48px));
 }
 
 .page-grid {
@@ -751,103 +749,8 @@ a:hover { color: var(--color-accent-hover); }
   color: var(--color-text-muted);
 }
 
-/* ── Footer ──────────────────────────────────────────────────── */
-
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-2xl) 0;
-  margin-top: var(--space-2xl);
-  background: var(--color-bg-alt);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  margin-bottom: var(--space-lg);
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.footer-brand strong {
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  color: var(--color-text);
-}
-.footer-brand span {
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
-
-.footer-links {
-  display: flex;
-  gap: var(--space-lg);
-}
-.footer-links a {
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-.footer-links a:hover { color: var(--color-text); }
-
-.footer-contact {
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: var(--color-text-muted);
-  max-width: 72ch;
-  margin: 0 0 var(--space-md);
-}
-.footer-contact a {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.footer-contact a:hover { color: var(--color-accent); }
-
-.footer-legal {
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-md);
-  margin-top: var(--space-md);
-}
-.footer-legal-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 0;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-}
-.footer-legal-row a {
-  color: var(--color-text-muted);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.footer-legal-row a:hover { color: var(--color-accent); }
-.footer-legal-sep {
-  margin: 0 6px;
-  color: var(--color-text-dim);
-}
-.footer-compliance {
-  font-size: 0.6875rem;
-  color: var(--color-text-dim);
-  line-height: 1.6;
-  margin-top: var(--space-sm);
-}
-.footer-compliance a { color: var(--color-text-muted); text-decoration: underline; }
-.footer-bottom {
-  font-size: 0.6875rem;
-  color: var(--color-text-dim);
-  line-height: 1.7;
-  border-top: 1px solid var(--color-border-light);
-  padding-top: var(--space-sm);
-  margin-top: var(--space-sm);
-}
-.footer-bottom a { color: var(--color-text-muted); text-decoration: underline; }
-.footer-brand span a { text-decoration: underline; }
+/* The footer's layout is .sr-foot in site-chrome.css. */
+.build-stamp { white-space: nowrap; }
 
 /* ── Page headings ───────────────────────────────────────────── */
 
@@ -1823,6 +1726,7 @@ h1, h2, h3, h4,
 
 /* Display scale: bigger, more confident page/dashboard headings. */
 .page-title { font-size: clamp(2.1rem, 5.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; }
+.page-title { margin-top: 28px; }
 .dash-title { letter-spacing: -0.025em; }
 
 /* Section headings across the site read as editorial rules. */

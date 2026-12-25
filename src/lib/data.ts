@@ -127,6 +127,18 @@ export function getKind(p: PolicyItem): Kind {
   return LEGACY_KIND[p.type] ?? 'announcement';
 }
 
+/**
+ * How many records the archive holds of each kind. Every total the site prints
+ * for a kind comes from here. The home page used to print a count of its own,
+ * with tenders and recruitment notices taken out, so it said 802 policy
+ * documents in one place and 880 in another.
+ */
+export function getKindCounts(): Record<Kind, number> {
+  const counts: Record<Kind, number> = { instrument: 0, process: 0, announcement: 0, analysis: 0, news: 0 };
+  for (const p of getAllPolicies()) counts[getKind(p)] += 1;
+  return counts;
+}
+
 export interface Amendment {
   date: string;
   field: string;

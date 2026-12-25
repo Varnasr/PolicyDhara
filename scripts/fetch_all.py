@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from fetch_rss import fetch_rss_source
 from fetch_scrape import fetch_scrape_source
+from housekeeping import is_housekeeping
 from classifier import (
     classify_policy, get_sector_slug, is_india_relevant, is_policy_relevant,
     is_media_source, categorize_item, get_source_authority, LEGACY_TYPE_MAP,
@@ -230,6 +231,14 @@ _CASE_SPECIFIC_RE = re.compile(
 def is_case_specific(title: str) -> bool:
     """True for an order or notice about a named person or firm."""
     return bool(_CASE_SPECIFIC_RE.search(title or ""))
+
+
+def is_not_policy(title: str, source_id: str) -> bool:
+    """True for a title that is dropped at fetch and from the stored archive."""
+    if is_case_specific(title):
+        return True
+    # Tenders, vacancies, staff orders and the like. News has its own check.
+    return not is_media_source(source_id) and is_housekeeping(title, source_id)
 
 
 def load_historical_seed() -> list[dict]:
@@ -445,9 +454,10 @@ def merge_policies(existing: dict, new_items: list[dict]) -> list[dict]:
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    # Orders about named people and firms leave the stored archive too.
+    # Orders about named people and firms, and office business, leave the
+    # stored archive too.
     # (In place: callers read the merged result back out of `existing`.)
-    for pid in [k for k, v in existing.items() if is_case_specific(v.get("title", ""))]:
+    for pid in [k for k, v in existing.items() if is_not_policy(v.get("title", ""), v.get("source_id", ""))]:
         del existing[pid]
 
     # --- Amendment detection (before overwriting) ---
@@ -728,7 +738,7 @@ def fetch_source(source_id: str, source_config: dict) -> list[dict]:
         for raw in raw_items[:MAX_ITEMS_PER_SOURCE]:
             title = html.unescape(raw.get("title", "")).strip()
             title = re.sub(r'\s+', ' ', title)  # collapse whitespace
-            if not is_valid_title(title) or is_case_specific(title):
+            if not is_valid_title(title) or is_not_policy(title, source_id):
                 continue
 
             description = html.unescape(raw.get("description", "")).strip()

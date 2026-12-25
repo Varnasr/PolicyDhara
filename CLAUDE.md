@@ -23,8 +23,8 @@ changes what is searchable. After a build, `dist/_pagefind` should hold about
 sixteen files; an empty or missing one means the site ships with a search box
 that finds nothing, and nothing errors.
 
-Check both numbers after any build that matters: the page count, currently
-2,460, and the presence of the index.
+Check both numbers after any build that matters: the page count (2,049 on
+25 December 2026; it follows the size of the archive), and the presence of the index.
 
 ## The September 2026 dependency upgrade
 
@@ -182,6 +182,17 @@ subject to the per-source cap, so a filter like this is what keeps a chatty feed
 the archive. After a change that makes many old records new, run the refresh by hand with
 `quiet` on so the alert steps stay silent.
 
+**Office business is not kept (25 December 2026).** Official pages list tenders, vacancies,
+staff transfers, seniority lists, money-market auctions, greeting banners and, twice, a defaced
+page ("Hacked by ..."). `is_housekeeping` in `scripts/housekeeping.py` drops them at fetch and
+from the stored archive, 346 of 1,700 official records on the day it was written, and every one of
+those titles was read. It is applied to official sources only. The old word list in
+`scrape_dated_links` covered four sources; every feed and scraper passes through this one.
+Staff words (recruitment, appointment, promotion) do not drop a title that names a rule, scheme, draft
+or amendment, because recruitment rules are an instrument. Read every title it removes before
+widening it: `tests/test_housekeeping.py` holds the cases on both sides. The archive shrinks by more
+than the filter removes, because news is capped at a share of the total.
+
 ## Writing check
 
 `scripts/check_copy.py` is a ratchet over the prose a reader sees (pages,
@@ -264,3 +275,19 @@ The `Tests` workflow fails with no jobs on every pull request opened by the upda
 least 25 November 2026. It passes on pushes and on Dependabot pull requests. The cause was not established: the
 update workflow merges and deletes the branch within seconds, which may leave the run with nothing to check out. The
 gate that matters is `pytest tests/` inside `update-policies.yml`, which runs before the merge.
+
+## One row, one footer and full width across the ImpactMojo sites (25 December 2026)
+
+The ten sites listed on impactmojo.in/live-projects.html share the ImpactMojo
+bar, the row under it (mark, name, this site's pages) and the footer, at the
+owner's request. The row and footer rules are `.sr-row` and `.sr-foot`, from
+`css/site-row.css` in the ImpactMojo repository, which `sync-guest-chrome.py`
+adds to the end of the copied `site-chrome.css`. Change them there.
+- This site keeps its own header in `Base.astro` for the Explore menu, set to the same height, mark and name.
+- Everything runs the width of the window with `--im-edge` at each side, so the
+  bar, the row, the page and the footer line up. Do not bring back a centred
+  container. Introductions and notes stop at 72rem.
+- The device, light and dark buttons are always visible in the bar, except
+  under 380px where one button steps through them. The bar's menu folds at 1220px.
+- The list of sister sites in the footer is filled by the bar's script into
+  `[data-im-family]`; without JavaScript it is one link to the list.

@@ -5,7 +5,7 @@ import PolicyCard from '../components/PolicyCard.astro';
 import TrendingStrip from '../components/TrendingStrip.astro';
 import NewsletterBar from '../components/NewsletterBar.astro';
 import {
-  getAllPolicies, getMeta, getKind, getOpenDrafts, getBillItems,
+  getAllPolicies, getMeta, getKind, getKindCounts, getOpenDrafts, getBillItems,
   getQuestionReplies, getLongReads, getClosingSoonDrafts, TYPE_LABELS,
 } from '../lib/data';
 
@@ -31,6 +31,10 @@ const LEAD_NOISE = /\b(workshop|webinar|auction|vrr|walk[- ]?in|recruitment|vaca
 const instruments = allPolicies.filter(p => getKind(p) === 'instrument' && !LEAD_NOISE.test(p.title));
 const processItems = allPolicies.filter(p => getKind(p) === 'process' && !LEAD_NOISE.test(p.title));
 const newsItems = allPolicies.filter(p => getKind(p) === 'news');
+
+// The totals printed on the page. The two lists above leave out tenders and
+// recruitment notices so that one never leads the page; never count from them.
+const kindCounts = getKindCounts();
 
 // Diversify by source so one high-volume publisher can't fill a run of
 // consecutive slots. Round-robin: each pass emits one item per source.
@@ -118,12 +122,12 @@ const fmtDate = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day
     </div>
     <div class="dash-hero-stats">
       <div class="dash-stat">
-        <span class="dash-stat-num">{instruments.length.toLocaleString()}</span>
+        <span class="dash-stat-num">{kindCounts.instrument.toLocaleString()}</span>
         <span class="dash-stat-label">policy documents</span>
       </div>
       <div class="dash-stat-divider"></div>
       <div class="dash-stat">
-        <span class="dash-stat-num">{processItems.length}</span>
+        <span class="dash-stat-num">{kindCounts.process.toLocaleString()}</span>
         <span class="dash-stat-label">in the making</span>
       </div>
       <div class="dash-stat-divider"></div>
@@ -181,7 +185,7 @@ const fmtDate = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day
           </div>
 
           <div style="text-align:center; padding: var(--space-sm) 0 var(--space-lg);">
-            <a class="btn btn-secondary" href={`${base}policies/`}>Browse all {allPolicies.filter(p => ['instrument', 'process'].includes(getKind(p))).length} policy documents &rarr;</a>
+            <a class="btn btn-secondary" href={`${base}policies/?kind=instrument`}>Browse all {kindCounts.instrument.toLocaleString()} policy documents &rarr;</a>
           </div>
         </>
       )}
@@ -397,7 +401,7 @@ const fmtDate = (d: string) => d ? new Date(d).toLocaleDateString('en-IN', { day
     color: var(--color-text-secondary);
     line-height: 1.6;
     margin-top: 8px;
-    max-width: 520px;
+    max-width: 72ch;
   }
   .dash-intro a {
     color: var(--color-accent);
