@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PolicyCard from '../../components/PolicyCard.astro';
 import {
-  getAllPolicies, getKind, getMeta, KIND_LABELS, TYPE_LABELS,
+  getAllPolicies, getKind, getKindCounts, getMeta, KIND_LABELS, TYPE_LABELS,
 } from '../../lib/data';
 import type { Kind } from '../../lib/data';
 
@@ -30,8 +30,7 @@ const sorted = [...all].sort((a, b) =>
 const items = sorted.filter(p => getKind(p) !== 'news').slice(0, INITIAL_SHOW);
 
 // Counts per kind (for the tab labels).
-const kindCounts: Record<string, number> = {};
-for (const p of all) kindCounts[getKind(p)] = (kindCounts[getKind(p)] || 0) + 1;
+const kindCounts: Record<string, number> = getKindCounts();
 
 // Which document types occur under each kind (for the type chip row).
 const typesByKind: Record<string, Record<string, number>> = {};
@@ -433,7 +432,7 @@ const labels = {
       if (remainingCount) remainingCount.textContent = remaining > 0 ? `(${remaining.toLocaleString()} more)` : '';
       noResults.hidden = matches.length !== 0;
       feedStatus.textContent = isDefault()
-        ? `${matches.length.toLocaleString()} policy documents, news left out (see the News tab). Showing ${shown.length.toLocaleString()}.`
+        ? `${matches.length.toLocaleString()} documents, news left out (see the News tab). Showing ${shown.length.toLocaleString()}.`
         : `${matches.length.toLocaleString()} of ${archiveTotal.toLocaleString()} documents match. Showing ${shown.length.toLocaleString()}.`;
       if (typeof focusFrom === 'number') feed.querySelectorAll('.policy-title a')[focusFrom]?.focus();
     }
@@ -529,7 +528,7 @@ const labels = {
 
     syncControls();
     if (isDefault()) {
-      feedStatus.textContent = `${Number(feedStatus.dataset.policy || archiveTotal).toLocaleString()} policy documents, news left out (see the News tab). Showing ${INITIAL_SHOW}.`;
+      feedStatus.textContent = `${Number(feedStatus.dataset.policy || archiveTotal).toLocaleString()} documents, news left out (see the News tab). Showing ${INITIAL_SHOW}.`;
       showMoreWrap.hidden = false;
       // Fetch the full list while the reader looks at the first page.
       (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => load().catch(() => {}));
