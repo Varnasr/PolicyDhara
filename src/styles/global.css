@@ -239,8 +239,11 @@ a:hover { color: var(--color-accent-hover); }
   font-weight: 700;
   color: var(--color-text);
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 .site-logo .subtitle {
+  display: block;
+  line-height: 1.2;
   font-size: 0.6875rem;
   color: var(--color-text-muted);
   font-weight: 400;
@@ -976,49 +979,6 @@ a:hover { color: var(--color-accent-hover); }
   .sector-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Dark Mode Toggle ──────────────────────────────────────── */
-
-/* ── Three-mode Theme Toggle ──────────────────────────────── */
-
-.theme-toggle {
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: 3px;
-  cursor: pointer;
-  color: var(--color-text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  font-size: 0;
-  font-family: inherit;
-  font-weight: 500;
-  transition: all 0.15s;
-}
-.theme-toggle:hover { border-color: var(--color-accent); }
-
-.theme-opt {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: var(--color-text-dim);
-  padding: 0;
-  transition: all 0.15s;
-}
-.theme-opt:hover { color: var(--color-text); }
-.theme-opt.active {
-  background: var(--color-bg-white);
-  color: var(--color-accent);
-  box-shadow: var(--shadow-sm);
-}
-.theme-opt svg { width: 14px; height: 14px; }
-
 /* ── Navigation Dropdown Menu ─────────────────────────────── */
 
 .nav-primary {
@@ -1623,7 +1583,6 @@ kbd {
 
   /* Tap target minimums (Apple HIG / Material guidance ~44px) */
   .nav-hamburger { padding: 12px; min-width: 44px; min-height: 44px; }
-  .theme-toggle .theme-opt { min-width: 36px; min-height: 36px; }
   .nav-rss { min-width: 44px; min-height: 44px; display: inline-flex;
              align-items: center; justify-content: center; }
   .bookmark-btn { min-width: 36px; min-height: 36px; }
@@ -1683,13 +1642,6 @@ kbd {
      the ticker doesn't overflow. */
   .ticker-item a { max-width: 55vw; }
 }
-
-/* ── Ecosystem cross-links (shared ImpactMojo library nav) ── */
-.eco-nav { display: inline-flex; align-items: center; gap: 12px; margin-left: 4px; }
-.eco-link { font-size: 0.82rem; font-weight: 600; color: var(--color-text-secondary); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 1px; white-space: nowrap; }
-.eco-link:hover { color: var(--color-accent); }
-.eco-link.current { color: var(--color-accent); border-bottom-color: var(--color-accent); }
-@media (max-width: 960px) { .eco-nav { display: none; } }
 
 /* ── Footer ecosystem cross-links (shared ImpactMojo library nav) ── */
 .footer-eco {
@@ -1904,11 +1856,6 @@ html, body { overflow-x: hidden !important; max-width: 100%; }
   }
   .site-logo .subtitle { display: none; }
   .header-nav { flex-shrink: 0; }
-  .theme-toggle .theme-opt {
-    width: 24px;
-    height: 24px;
-    min-height: 0;
-  }
   .tag-chip {
     font-size: 1.05rem !important;
     overflow-wrap: normal !important;
