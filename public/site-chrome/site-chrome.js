@@ -14,6 +14,7 @@
   var BASE = GUEST && self && self.src ? self.src.replace(/[^/]*$/, '') : '';
 
   var CONSENT_KEY = 'im-analytics-consent';
+  var HAS_GA = typeof window.gtag === 'function';
   function consentChoice() {
     var v = store(CONSENT_KEY);
     if (v === 'granted' || v === 'denied') return v;
@@ -754,6 +755,7 @@
               '<button class="im-sc-btn" type="button" data-a11y="focus" aria-pressed="false"><span class="im-sc-tick" aria-hidden="true"></span>Stronger focus outline</button>' +
             '</div>' +
             '<button class="im-sc-reset" type="button" data-a11y-reset>Reset all</button>' +
+            (GUEST && HAS_GA ? '<button class="im-sc-reset" type="button" data-im-cookies>Cookie settings</button>' : '') +
           '</div>' +
         '</div>' +
         '<a class="im-sc-btn im-sc-acct" href="' + SITE + '/login.html" aria-label="Log in">' + I.user + '<span class="im-sc-label">Log in</span></a>' +
@@ -803,12 +805,7 @@
       setFootCols(foot, !sm.parentNode.open);
     });
     document.body.appendChild(foot);
-    foot.querySelector('[data-im-cookies]').addEventListener('click', function () {
-      try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
-      injectConsent();
-      var box = document.getElementById('im-consent');
-      if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
-    });
+    foot.querySelector('[data-im-cookies]').addEventListener('click', askConsentAgain);
     }
 
     var sp = sheetPanes();
@@ -827,6 +824,8 @@
       '</div>';
     (GUEST ? slot : document.body).appendChild(wrap);
     wireSheet(bar.querySelector('.im-sc-menu'), wrap);
+    var ck = bar.querySelector('[data-im-cookies]');
+    if (ck) ck.addEventListener('click', askConsentAgain);
     bar.querySelector('[data-im-dys]').addEventListener('click', toggleDys);
     wireA11y(bar);
     wireDropdowns(bar);
@@ -1129,6 +1128,13 @@
     document.addEventListener('click', function () { scheduleFloating(350); }, true);
   }
 
+  function askConsentAgain() {
+    try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
+    injectConsent();
+    var box = document.getElementById('im-consent');
+    if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
+  }
+
   function injectConsent() {
     if (consentChoice() || document.getElementById('im-consent')) return;
     var box = document.createElement('div');
@@ -1146,7 +1152,7 @@
       if (typeof window.gtag === 'function') { try { window.gtag('consent', 'update', { analytics_storage: c }); } catch (err) {} }
       if (c === 'granted' && typeof window.imLoadGA === 'function') window.imLoadGA();
       box.parentNode && box.parentNode.removeChild(box);
-      scheduleFloating(30);
+      if (!GUEST) scheduleFloating(30);
     });
     document.body.appendChild(box);
   }
@@ -1163,7 +1169,7 @@
     injectCss();
     if (!isHome) build();
     injectReadingFont();
-    if (GUEST) return;
+    if (GUEST) { if (HAS_GA) injectConsent(); return; }
     injectWhatsApp();
     injectConsent();
     wireSearchKey();
