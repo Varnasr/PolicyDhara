@@ -37,6 +37,10 @@ _ALWAYS = re.compile(r"""
     \bofficial\s+email\s+id\b.*\bchanged\b | \btheir\s+mobile\s+numbers\b |
     ^appeal\s+no\.?\s | \bnotices?\s+of\s+attachment\b | \bsebi\s+special\s+court\b |
     \bconviction\s+by\s+the\s+special\s+court\b | \binitiation\s+of\s+prosecution\b |
+    \bdeclaration\s+of\s+results?\b(?!.*\belection) | \bwinners?\b.*\b(cash\s+rewards?|prizes?)\b | \bto\s+felicitate\s+winners\b |
+    ^achievement\s+(ms|mr|mrs|dr|prof)\b | \bcelebrat(ion|ing|es|ed)\b.*\b(diwas|divwas|pakhwada|jayanti|national\s+unity\s+day|constitution\s+day)\b |
+    \b(diwas|divwas|pakhwada|jayanti|day)\b(\s+\d{4})?\s+(to\s+be\s+)?celebrat(ed|ion|ions)\b |
+    \bdeclaration\s+of\s+(public\s+|local\s+)?holidays?\b |
     \bissued\s+under\s+rc\b | \border\s+in\s+respect\s+of\b | ^list\s+of\s+properties\s+of\b
 """, _X)
 

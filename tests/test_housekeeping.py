@@ -25,9 +25,15 @@ DROPPED = [
     ("mocivil", "December 24, 2026"),
     ("trai", "Noida"),
     ("trai", "Diwali 2026"),
+    ("rbi", "Scheme for writing books originally in Hindi on Economics/Banking/Financial subjects - Year 2025-26 - Declaration of Result"),
+    ("ladakh_govt", "Order No.: 525 – LA(GAD) of 2026: Celebration of Ekta Diwas (National Unity Day) on 31st October, 2026."),
+    ("ladakh_govt", "Order No .: 568-LA (GAD) of 2026:- Declaration of Public Holidays on the days of polling for the forthcoming elections"),
+    ("pib_eci", "Ministry invites citizens to participate in Constitution Day Quiz 2026; 500 Winners to Receive Cash Rewards"),
 ]
 
 KEPT = [
+    ("rbi", "RBI releases the results of Forward Looking Surveys"),
+    ("niti_aayog", "NITI Aayog Releases Compendium of Essays titled “Fighting Hunger and Malnutrition: The India Story”"),
     ("pib", "Agnipath Scheme for Armed Forces Recruitment, 2022"),
     ("pib", "PM Internship Scheme, 2024"),
     ("ladakh_govt", "S.O 91: Amendment Ladakh Secretariat (Subordinate) Service Recruitment Rules, 2026"),
