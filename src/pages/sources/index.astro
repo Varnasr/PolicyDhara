@@ -133,7 +133,7 @@ const TYPE_LABEL: Record<string, string> = {
     {hasBuckets && (
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: var(--space-md) 0;">
         {['WORKS', 'UNDATED', 'REDUNDANT', 'SELECTOR_BROKEN', 'SHELL', 'DEAD'].filter(b => bucketCounts[b]).map(b => (
-          <span style={`display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; padding:4px 10px; border-radius:6px; color:${BUCKET_META[b].color}; background:${BUCKET_META[b].bg};`}>
+          <span style={`display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; padding:4px 10px; border-radius: 0; color:${BUCKET_META[b].color}; background:${BUCKET_META[b].bg};`}>
             {bucketCounts[b]} {BUCKET_META[b].label}
           </span>
         ))}
@@ -188,7 +188,7 @@ const TYPE_LABEL: Record<string, string> = {
                 {r.count} {r.count === 1 ? 'item' : 'items'}
               </span>
               {r.bucket && BUCKET_META[r.bucket] && (
-                <span style={`font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius:4px; color:${BUCKET_META[r.bucket].color}; background:${BUCKET_META[r.bucket].bg};`}>
+                <span style={`font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius: 0; color:${BUCKET_META[r.bucket].color}; background:${BUCKET_META[r.bucket].bg};`}>
                   {BUCKET_META[r.bucket].label}
                 </span>
               )}

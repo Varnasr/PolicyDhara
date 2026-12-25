@@ -250,7 +250,7 @@ const graphData = JSON.stringify({ nodes: allNodes, edges: keptEdges });
         ctx.lineWidth = 1.5; ctx.stroke();
         if (showLabels && labelSet.has(n.id)) {
           const fs = mobile ? 10 : Math.max(10, Math.min(13, n.r * 0.7));
-          ctx.font = `600 ${fs}px 'Libre Franklin', sans-serif`;
+          ctx.font = `600 ${fs}px Inter, sans-serif`;
           ctx.textAlign = 'center';
           const lx = Math.max(4 + ctx.measureText(n.label).width / 2,
                               Math.min(W - 4 - ctx.measureText(n.label).width / 2, n.x));
@@ -267,7 +267,7 @@ const graphData = JSON.stringify({ nodes: allNodes, edges: keptEdges });
       // stays inside the canvas.
       if (hoverNode && !dragNode) {
         const text = `${hoverNode.label}: ${hoverNode.count.toLocaleString()} documents`;
-        ctx.font = `600 12px 'Libre Franklin', sans-serif`;
+        ctx.font = `600 12px Inter, sans-serif`;
         const tw = ctx.measureText(text).width;
         const th = 24;
         let tx = Math.max(8, Math.min(W - tw - 24, hoverNode.x - tw / 2 - 8));

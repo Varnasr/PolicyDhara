@@ -251,7 +251,7 @@ const policyIndex = policies.slice(0, 50).map(p => ({
       box-shadow: var(--shadow-card);
     }
     .alerts-section-title {
-      font-family: 'Fraunces', 'Newsreader', serif;
+      font-family: var(--font-serif);
       font-size: 1.15rem;
       font-weight: 600;
       margin: 0 0 0.25rem 0;
@@ -315,7 +315,7 @@ const policyIndex = policies.slice(0, 50).map(p => ({
       color: var(--color-text-muted);
       background: color-mix(in srgb, var(--color-border) 50%, transparent);
       padding: 0.1rem 0.4rem;
-      border-radius: 999px;
+      border-radius: 0;
       flex-shrink: 0;
       margin-left: 0.25rem;
     }
@@ -369,7 +369,7 @@ const policyIndex = policies.slice(0, 50).map(p => ({
       width: 100%;
       padding: 0.6rem;
       background: var(--color-accent-fill);
-      color: #fff;
+      color: var(--color-on-fill);
       border: none;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
@@ -427,14 +427,14 @@ const policyIndex = policies.slice(0, 50).map(p => ({
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.1rem 0.4rem;
-      border-radius: 999px;
+      border-radius: 0;
       background: color-mix(in srgb, var(--color-accent) 12%, transparent);
       color: var(--color-accent);
       font-weight: 600;
     }
     .preview-title {
       display: block;
-      font-family: 'Fraunces', 'Newsreader', serif;
+      font-family: var(--font-serif);
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--color-text);

@@ -18,6 +18,12 @@ def test_the_layout_loads_the_bar():
         assert (BAR / name).is_file()
 
 
+def test_the_tab_shows_the_impactmojo_icon():
+    for rel, name in (("icon", "favicon.png"), ("apple-touch-icon", "logo.png")):
+        assert re.search(rf'<link rel="{rel}"[^>]*href={{`\${{base}}site-chrome/{re.escape(name)}`}}', BASE), name
+        assert (BAR / name).is_file()
+
+
 def test_the_bar_and_the_head_script_share_a_theme_key():
     slot = re.search(r'data-im-bar data-theme-key="([^"]+)"', BASE)
     assert slot, "the slot for the bar is missing"

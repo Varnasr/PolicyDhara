@@ -361,7 +361,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .detail-new { font-size: 0.5625rem; font-weight: 800; background: #dc2626; color: white; padding: 2px 6px; border-radius: var(--radius-sm); letter-spacing: 0.05em; }
 
   .detail-title {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif; font-size: 1.75rem; font-weight: 700;
+    font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700;
     line-height: 1.35; color: var(--color-text); letter-spacing: -0.02em;
     margin-bottom: var(--space-lg);
   }
@@ -374,7 +374,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .detail-context-card p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.7; margin: 0; }
 
   .detail-summary { margin-bottom: var(--space-lg); }
-  .detail-summary h3 { font-family: 'Fraunces', 'Newsreader', Georgia, serif; font-size: 1.0625rem; color: var(--color-text); margin-bottom: var(--space-sm); }
+  .detail-summary h3 { font-family: var(--font-serif); font-size: 1.0625rem; color: var(--color-text); margin-bottom: var(--space-sm); }
   .detail-summary p { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.8; }
 
   /* ── Panels layout ──────────────────────────────── */
@@ -452,7 +452,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .spectrum { margin-top: 4px; }
   .spectrum-bar {
     height: 6px; background: linear-gradient(to right, #dc2626, #f97316, #eab308, #22c55e, #3b82f6);
-    border-radius: 3px; position: relative;
+    border-radius: 0; position: relative;
     margin-bottom: 4px;
   }
   .spectrum-marker {
@@ -462,7 +462,6 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .spectrum-dot {
     width: 16px; height: 16px; background: var(--color-bg-white);
     border: 3px solid var(--color-text); border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
   .spectrum-label-float {
     font-size: 0.625rem; font-weight: 700; color: var(--color-text);
@@ -475,7 +474,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
 
   /* Sectors */
   .detail-sectors { margin-bottom: var(--space-xl); }
-  .detail-sectors h3 { font-family: 'Fraunces', 'Newsreader', Georgia, serif; font-size: 1.0625rem; color: var(--color-text); margin-bottom: var(--space-sm); }
+  .detail-sectors h3 { font-family: var(--font-serif); font-size: 1.0625rem; color: var(--color-text); margin-bottom: var(--space-sm); }
   .detail-sector-grid { display: flex; flex-wrap: wrap; gap: 8px; }
   .detail-sector-card {
     display: inline-flex; align-items: center; gap: 6px;
@@ -491,7 +490,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .detail-source-link { margin-bottom: var(--space-2xl); }
 
   .detail-related { margin-top: var(--space-xl); }
-  .detail-related h3 { font-family: 'Fraunces', 'Newsreader', Georgia, serif; font-size: 1.25rem; color: var(--color-text); }
+  .detail-related h3 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-text); }
 
   /* ── Impact Assessment ────────────────────────── */
   .impact-section {
@@ -503,7 +502,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     margin-bottom: var(--space-xl);
   }
   .impact-section > h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -546,7 +545,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     background: var(--color-bg-white);
   }
   .impact-score-num {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text);
@@ -607,12 +606,12 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
   .impact-progress-track {
     height: 6px;
     background: var(--color-bg-alt);
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
   }
   .impact-progress-fill {
     height: 100%;
-    border-radius: 3px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .impact-progress-label {
@@ -717,7 +716,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     margin-bottom: var(--space-xl);
   }
   .amendment-history-section > h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -791,7 +790,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     border: 1px solid rgba(220, 38, 38, 0.15);
   }
   .ah-diff-old del {
-    color: #b91c1c;
+    color: var(--ink-bad);
     text-decoration: line-through;
     text-decoration-color: rgba(220, 38, 38, 0.4);
   }
@@ -800,7 +799,7 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     border: 1px solid rgba(22, 163, 74, 0.15);
   }
   .ah-diff-new ins {
-    color: #15803d;
+    color: var(--ink-good);
     text-decoration: none;
     border-bottom: 1px solid rgba(22, 163, 74, 0.3);
   }
@@ -808,12 +807,10 @@ const spectrumPct = ((enrichment.politicalLean + 2) / 4) * 100; // maps -2..+2 t
     background: rgba(220, 38, 38, 0.1);
     border-color: rgba(220, 38, 38, 0.2);
   }
-  [data-theme="dark"] .ah-diff-old del { color: #fca5a5; }
   [data-theme="dark"] .ah-diff-new {
     background: rgba(22, 163, 74, 0.1);
     border-color: rgba(22, 163, 74, 0.2);
   }
-  [data-theme="dark"] .ah-diff-new ins { color: #86efac; }
 
   @media (max-width: 768px) {
     .detail-panels { grid-template-columns: 1fr; }

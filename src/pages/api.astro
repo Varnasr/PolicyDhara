@@ -58,7 +58,7 @@ const samplePolicy = policies[0] || {
       <p class="api-desc">Download the full dataset in your preferred format. The data updates every six hours.</p>
       <div class="download-grid">
         <button class="download-btn" id="dl-json">
-          <span class="dl-icon">{ }</span>
+          <span class="dl-icon">{"{ }"}</span>
           <div>
             <strong>JSON</strong>
             <span>Full dataset with all fields</span>
@@ -215,7 +215,7 @@ const samplePolicy = policies[0] || {
   }
   .api-stat-num {
     display: block;
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text);
@@ -232,7 +232,7 @@ const samplePolicy = policies[0] || {
     margin-bottom: var(--space-xl);
   }
   .api-section h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -267,14 +267,13 @@ const samplePolicy = policies[0] || {
   }
   .download-btn:hover {
     border-color: var(--color-accent);
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
   }
   .download-btn strong {
     display: block;
     font-size: 0.875rem;
     color: var(--color-text);
   }
-  .download-btn span {
+  .download-btn span:not(.dl-icon) {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
@@ -283,7 +282,7 @@ const samplePolicy = policies[0] || {
     height: 40px;
     border-radius: var(--radius-md);
     background: var(--color-accent-fill);
-    color: #fff;
+    color: var(--color-on-fill);
     display: flex;
     align-items: center;
     justify-content: center;

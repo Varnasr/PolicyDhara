@@ -50,19 +50,18 @@
     justify-content: center;
     gap: 8px;
     padding: 9px 14px;
-    background: linear-gradient(135deg, #229ED9 0%, #2AABEE 100%);
-    color: #fff;
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     font-size: 0.8125rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 2px 8px rgba(34, 158, 217, 0.25);
     transition: transform 0.15s, box-shadow 0.15s;
   }
   .newsletter-telegram:hover {
-    color: #fff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(34, 158, 217, 0.35);
+    color: var(--color-text);
+    border-color: var(--color-text);
   }
 </style>
 
@@ -91,7 +90,7 @@
       const sub = localStorage.getItem('pd-newsletter-sub');
       if (sub && btn && input) {
         btn.textContent = 'Subscribed';
-        btn.style.background = '#16a34a';
+        btn.style.background = 'var(--color-accent-fill)';
         input.value = sub;
         input.disabled = true;
         btn.disabled = true;

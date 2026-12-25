@@ -174,7 +174,7 @@ const hasMomentumHistory = totalPrior > 0 && totalPrior >= 0.05 * totalRecent;
     margin-bottom: var(--space-lg);
   }
   .intel-header h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-text);
@@ -259,7 +259,7 @@ const hasMomentumHistory = totalPrior > 0 && totalPrior >= 0.05 * totalRecent;
   .intel-explainer code {
     background: var(--color-bg-white);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 0;
     font-family: ui-monospace, monospace;
     font-size: 0.75rem;
   }
@@ -302,7 +302,7 @@ const hasMomentumHistory = totalPrior > 0 && totalPrior >= 0.05 * totalRecent;
   }
   .pipeline-stat { text-align: center; }
   .pipeline-num {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 2rem;
     font-weight: 700;
     line-height: 1;
@@ -335,12 +335,12 @@ const hasMomentumHistory = totalPrior > 0 && totalPrior >= 0.05 * totalRecent;
   .conc-track {
     height: 8px;
     background: var(--color-bg-alt);
-    border-radius: 4px;
+    border-radius: 0;
     overflow: hidden;
   }
   .conc-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0;
     background: linear-gradient(90deg, #16a34a, #d97706, #dc2626);
     transition: width 0.3s;
   }
@@ -386,13 +386,13 @@ const hasMomentumHistory = totalPrior > 0 && totalPrior >= 0.05 * totalRecent;
     flex: 1;
     height: 6px;
     background: var(--color-bg-alt);
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
   }
   .corr-bar-fill {
     height: 100%;
     background: #2563eb;
-    border-radius: 3px;
+    border-radius: 0;
   }
   .corr-strength {
     font-size: 0.6875rem;
