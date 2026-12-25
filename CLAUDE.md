@@ -2,8 +2,7 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Indian government scheme tracker. Astro, static output, 2,460 pages (2,424 plus the 34 evidence cases and
-their index, and the year in review), with a Pagefind search index built after the pages.
+Indian government scheme tracker. Astro, static output, about 2,000 pages (the count follows the size of the archive), with a Pagefind search index built after the pages.
 
 ## Commands
 
@@ -47,7 +46,7 @@ Pagefind index built both times, and `npm audit` from 5 vulnerabilities to 0.
 ## Watch out for
 
 - **`npm audit` matters more here than in most repositories**, because Astro
-  ships the whole rendering path and this site has 2,460 pages of it. Read the
+  ships the whole rendering path and this site has about 2,000 pages of it. Read the
   advisory rather than the count: a critical that only affects server-rendered
   output matters less on a prerendered site than a high that affects the build,
   which is why the AVIF one was the reason to move.
@@ -191,7 +190,9 @@ those titles was read. It is applied to official sources only. The old word list
 Staff words (recruitment, appointment, promotion) do not drop a title that names a rule, scheme, draft
 or amendment, because recruitment rules are an instrument. Read every title it removes before
 widening it: `tests/test_housekeeping.py` holds the cases on both sides. The archive shrinks by more
-than the filter removes, because news is capped at a share of the total.
+than the filter removes, because news is capped at a share of the total. Later the same day the filter was
+extended to results of prize and book-writing schemes, quizzes with cash prizes, public holiday orders,
+official day celebrations and staff achievements: 15 more records, every title read.
 
 ## Writing check
 
