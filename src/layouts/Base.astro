@@ -274,54 +274,35 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
     <slot />
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <strong>PolicyDhara</strong>
-          <span>An <a href="https://www.impactmojo.in">ImpactMojo</a> product &middot; Free &amp; open-source under <a href="https://github.com/Varnasr/PolicyDhara/blob/master/LICENSE">MIT License</a></span>
-        </div>
-        <div class="footer-links">
-          <a href={`${base}api/`}>API</a>
-          <a href={`${base}sources/`}>Sources</a>
-          <a href={`${base}rss.xml`}>RSS</a>
-          <a href="https://t.me/policydhara" target="_blank" rel="noopener noreferrer" class="footer-telegram">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 4px;">
-              <path d="M22.05 2.79 2.34 10.4c-1.34.54-1.33 1.29-.24 1.62l5.06 1.58 11.71-7.39c.55-.34 1.06-.16.64.21l-9.48 8.56h-.01l.01.01-.35 5.22c.5 0 .72-.23.99-.5l2.39-2.33 4.97 3.67c.92.5 1.58.24 1.81-.85l3.27-15.42c.34-1.33-.51-1.94-1.36-1.6Z"/>
-            </svg>Telegram
-          </a>
-          <a href="https://github.com/Varnasr/PolicyDhara">GitHub</a>
-        </div>
-      </div>
-      <nav class="footer-eco" aria-label="ImpactMojo libraries">
-        <span class="footer-eco-label">ImpactMojo libraries</span>
-        <a href="https://varnasr.github.io/dev-case-studies/">Case Studies</a>
-        <a href="https://devdiscourses.impactmojo.in/">Discourses</a>
-        <a href="https://www.impactmojo.in/impactlex/">ImpactLex</a>
-        <a href={base} class="current" aria-current="page">PolicyDhara</a>
-      </nav>
-      <p class="footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20policydhara.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20policydhara.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
-      <div class="footer-legal">
-        <div class="footer-legal-row">
-          <span>&copy; {new Date().getFullYear()} <a href="https://www.impactmojo.in">ImpactMojo</a>. All rights reserved.</span>
-          <span class="footer-legal-sep">&middot;</span>
-          <a href="https://www.impactmojo.in/terms">Terms of Use</a>
-          <span class="footer-legal-sep">&middot;</span>
-          <a href="https://www.impactmojo.in/privacy">Privacy Policy</a>
-        </div>
-        <p class="footer-compliance">
-          Compliant with the Information Technology Act, 2000 and Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
-          This platform aggregates publicly available government data for informational purposes only and does not constitute legal advice.
-          For grievances, contact: <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a>
-        </p>
-      </div>
-      <div class="footer-bottom">
-        Data sourced from 300+ official sources including PIB, PRS Legislative Research, India Code, eGazette, NITI Aayog, data.gov.in, RBI, and more.
-        Updated every six hours. The code and data are on <a href="https://github.com/Varnasr/PolicyDhara">GitHub</a>.
-        <span class="build-stamp" title="When this copy of the site was built. If this date looks old, your browser is showing a cached version">Site build: {new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="sr-foot">
+  <div class="sr-cols">
+    <div><span class="sr-name">PolicyDhara</span><p>Free tracker of Indian government policy, drawn from 300+ official sources including PIB, PRS Legislative Research, India Code, eGazette, NITI Aayog, data.gov.in and RBI. Updated every six hours.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
+      <a href={`${base}policies/`}>Browse</a>
+      <a href={`${base}sectors/`}>Sectors</a>
+      <a href={`${base}parliament/`}>Parliament</a>
+      <a href={`${base}sources/`}>Sources</a>
+      <a href={`${base}api/`}>API</a>
+      <a href={`${base}rss.xml`}>RSS</a>
+      <a href="https://t.me/policydhara">Telegram</a>
+      <a href="https://github.com/Varnasr/PolicyDhara">Code and data on GitHub</a>
+    </div></nav>
+    <nav aria-label="Other ImpactMojo sites"><h2>Other ImpactMojo sites</h2><div class="sr-links is-wide" data-im-family><a href="https://www.impactmojo.in/live-projects.html">All sites</a></div></nav>
+    <nav aria-label="ImpactMojo"><h2>ImpactMojo</h2><div class="sr-links">
+      <a href="https://www.impactmojo.in/">Home</a>
+      <a href="https://www.impactmojo.in/dataverse.html">Dataverse</a>
+      <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+      <a href="https://www.impactmojo.in/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.impactmojo.in/terms-of-service.html">Terms of service</a>
+    </div></nav>
+  </div>
+  <p class="sr-note">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20policydhara.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20policydhara.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <p class="sr-note">Compliant with the Information Technology Act, 2000 and Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. This platform aggregates publicly available government data for informational purposes only and does not constitute legal advice. For grievances, contact <a href="mailto:hello@impactmojo.in">hello@impactmojo.in</a>.</p>
+  <div class="sr-base">
+    <span>&copy; {new Date().getFullYear()} <a href="https://www.impactmojo.in">ImpactMojo</a>. <a href="https://github.com/Varnasr/PolicyDhara/blob/master/LICENSE">MIT licence</a></span>
+    <span><span class="build-stamp" title="When this copy of the site was built. If this date looks old, your browser is showing a cached version">Site build: {new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC</span></span>
+  </div>
+</footer>
 
   {/* Stale-cache killswitch. This site was served from varnasr.github.io
       until it moved to policydhara.impactmojo.in, and project sites there

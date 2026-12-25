@@ -264,3 +264,19 @@ The `Tests` workflow fails with no jobs on every pull request opened by the upda
 least 25 November 2026. It passes on pushes and on Dependabot pull requests. The cause was not established: the
 update workflow merges and deletes the branch within seconds, which may leave the run with nothing to check out. The
 gate that matters is `pytest tests/` inside `update-policies.yml`, which runs before the merge.
+
+## One row, one footer and full width across the ImpactMojo sites (25 December 2026)
+
+The ten sites listed on impactmojo.in/live-projects.html share the ImpactMojo
+bar, the row under it (mark, name, this site's pages) and the footer, at the
+owner's request. The row and footer rules are `.sr-row` and `.sr-foot`, from
+`css/site-row.css` in the ImpactMojo repository, which `sync-guest-chrome.py`
+adds to the end of the copied `site-chrome.css`. Change them there.
+- This site keeps its own header in `Base.astro` for the Explore menu, set to the same height, mark and name.
+- Everything runs the width of the window with `--im-edge` at each side, so the
+  bar, the row, the page and the footer line up. Do not bring back a centred
+  container. Introductions and notes stop at 72rem.
+- The device, light and dark buttons are always visible in the bar, except
+  under 380px where one button steps through them. The bar's menu folds at 1220px.
+- The list of sister sites in the footer is filled by the bar's script into
+  `[data-im-family]`; without JavaScript it is one link to the list.
