@@ -267,7 +267,7 @@ const GOV_PARTY_COLORS: Record<string, string> = {
   .qs-row { display: flex; gap: var(--space-xl); align-items: center; }
   .qs-item { display: flex; flex-direction: column; gap: 2px; }
   .qs-number {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 2rem;
     font-weight: 700;
     color: var(--color-text);
@@ -303,7 +303,7 @@ const GOV_PARTY_COLORS: Record<string, string> = {
   .coverage-item { text-align: center; }
   .coverage-num {
     display: block;
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-text);
@@ -357,12 +357,12 @@ const GOV_PARTY_COLORS: Record<string, string> = {
   .legis-era-track {
     height: 12px;
     background: var(--color-bg-alt);
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
   }
   .legis-era-fill {
     height: 100%;
-    border-radius: 6px;
+    border-radius: 0;
     transition: width 0.4s ease;
   }
   .legis-era-val { font-weight: 700; color: var(--color-text); white-space: nowrap; }
@@ -388,12 +388,12 @@ const GOV_PARTY_COLORS: Record<string, string> = {
     flex: 1;
     height: 8px;
     background: var(--color-bg-alt);
-    border-radius: 4px;
+    border-radius: 0;
     overflow: hidden;
   }
   .type-bar-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .type-bar-count {
@@ -430,12 +430,12 @@ const GOV_PARTY_COLORS: Record<string, string> = {
     flex: 1;
     height: 8px;
     background: var(--color-bg-alt);
-    border-radius: 4px;
+    border-radius: 0;
     overflow: hidden;
   }
   .sector-bar-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0;
     background: #2563eb;
     transition: width 0.3s, background 0.15s;
   }
@@ -459,9 +459,9 @@ const GOV_PARTY_COLORS: Record<string, string> = {
   .era-bar-party { font-size: 0.5625rem; color: var(--color-text-dim); }
   .era-bar-track {
     flex: 1; height: 10px;
-    background: var(--color-bg-alt); border-radius: 5px; overflow: hidden;
+    background: var(--color-bg-alt); border-radius: 0; overflow: hidden;
   }
-  .era-bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s; }
+  .era-bar-fill { height: 100%; border-radius: 0; transition: width 0.3s; }
   .era-bar-count {
     font-size: 0.75rem; font-weight: 700;
     color: var(--color-text-muted); width: 28px; text-align: right; flex-shrink: 0;
@@ -474,12 +474,12 @@ const GOV_PARTY_COLORS: Record<string, string> = {
     display: flex; align-items: center; gap: 4px;
     font-size: 0.625rem; color: var(--color-text-muted);
   }
-  .era-dot { width: 8px; height: 8px; border-radius: 2px; }
+  .era-dot { width: 8px; height: 8px; border-radius: 0; }
   .era-caveat {
     font-size: 0.5625rem;
     color: var(--color-text-secondary);
     background: var(--color-bg-alt);
-    border-radius: 3px;
+    border-radius: 0;
     padding: 4px 8px;
     margin-top: 8px;
     line-height: 1.4;
@@ -503,12 +503,12 @@ const GOV_PARTY_COLORS: Record<string, string> = {
     flex: 1;
     height: 8px;
     background: var(--color-bg-alt);
-    border-radius: 4px;
+    border-radius: 0;
     overflow: hidden;
   }
   .gov-bar-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .gov-bar-count {

@@ -238,7 +238,7 @@ const years = fiscal.map(f => f.year);
   .budget-page { max-width: 1100px; margin: 0 auto; }
   .budget-header { margin-bottom: var(--space-xl); }
   .budget-header h2 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-text);
@@ -273,7 +273,7 @@ const years = fiscal.map(f => f.year);
     font-weight: 600;
   }
   .fc-value {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text);
@@ -289,7 +289,7 @@ const years = fiscal.map(f => f.year);
     margin-bottom: var(--space-2xl);
   }
   .budget-section h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-text);
@@ -382,13 +382,13 @@ const years = fiscal.map(f => f.year);
     flex: 1;
     height: 10px;
     background: var(--color-bg-alt);
-    border-radius: 5px;
+    border-radius: 0;
     overflow: hidden;
   }
   .alloc-bar-fill {
     height: 100%;
     background: #2563eb;
-    border-radius: 5px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .alloc-amount {
@@ -432,7 +432,7 @@ const years = fiscal.map(f => f.year);
     color: var(--color-text);
   }
   .scheme-amount {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-accent);
@@ -477,7 +477,7 @@ const years = fiscal.map(f => f.year);
   .scheme-spark-bar {
     width: 100%;
     background: var(--color-accent);
-    border-radius: 2px 2px 0 0;
+    border-radius: 0;
     min-height: 2px;
   }
   .scheme-spark-year {

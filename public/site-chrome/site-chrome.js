@@ -14,6 +14,7 @@
   var BASE = GUEST && self && self.src ? self.src.replace(/[^/]*$/, '') : '';
 
   var CONSENT_KEY = 'im-analytics-consent';
+  var HAS_GA = typeof window.gtag === 'function';
   function consentChoice() {
     var v = store(CONSENT_KEY);
     if (v === 'granted' || v === 'denied') return v;
@@ -143,7 +144,7 @@
       ['/dataverse.html', 'Dataverse', 'Data sources, listed and described'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
-      ['/live-projects.html', 'Related projects', 'Our other data sites and tools']]],
+      ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
     ['Read', [
       ['/BookSummaries/', 'Reading Companions', 'Companions to key books'],
       ['/DeepDives/', 'Deep Dives', 'Curated readings on one question'],
@@ -231,7 +232,8 @@
       ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
       ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
       ['https://sdgtracker.impactmojo.in/', 'SDG Progress', 'India on the seventeen goals'],
-      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses']
+      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses'],
+      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
     [MENU, SHEET].forEach(function (m) { m.forEach(function (g) { g[1] = g[1].filter(inSeason); }); });
@@ -754,6 +756,7 @@
               '<button class="im-sc-btn" type="button" data-a11y="focus" aria-pressed="false"><span class="im-sc-tick" aria-hidden="true"></span>Stronger focus outline</button>' +
             '</div>' +
             '<button class="im-sc-reset" type="button" data-a11y-reset>Reset all</button>' +
+            (GUEST && HAS_GA ? '<button class="im-sc-reset" type="button" data-im-cookies>Cookie settings</button>' : '') +
           '</div>' +
         '</div>' +
         '<a class="im-sc-btn im-sc-acct" href="' + SITE + '/login.html" aria-label="Log in">' + I.user + '<span class="im-sc-label">Log in</span></a>' +
@@ -803,12 +806,7 @@
       setFootCols(foot, !sm.parentNode.open);
     });
     document.body.appendChild(foot);
-    foot.querySelector('[data-im-cookies]').addEventListener('click', function () {
-      try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
-      injectConsent();
-      var box = document.getElementById('im-consent');
-      if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
-    });
+    foot.querySelector('[data-im-cookies]').addEventListener('click', askConsentAgain);
     }
 
     var sp = sheetPanes();
@@ -827,6 +825,8 @@
       '</div>';
     (GUEST ? slot : document.body).appendChild(wrap);
     wireSheet(bar.querySelector('.im-sc-menu'), wrap);
+    var ck = bar.querySelector('[data-im-cookies]');
+    if (ck) ck.addEventListener('click', askConsentAgain);
     bar.querySelector('[data-im-dys]').addEventListener('click', toggleDys);
     wireA11y(bar);
     wireDropdowns(bar);
@@ -1129,6 +1129,13 @@
     document.addEventListener('click', function () { scheduleFloating(350); }, true);
   }
 
+  function askConsentAgain() {
+    try { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem('cookieConsent'); } catch (e) {}
+    injectConsent();
+    var box = document.getElementById('im-consent');
+    if (box) { var first = box.querySelector('button'); if (first) first.focus(); }
+  }
+
   function injectConsent() {
     if (consentChoice() || document.getElementById('im-consent')) return;
     var box = document.createElement('div');
@@ -1146,7 +1153,7 @@
       if (typeof window.gtag === 'function') { try { window.gtag('consent', 'update', { analytics_storage: c }); } catch (err) {} }
       if (c === 'granted' && typeof window.imLoadGA === 'function') window.imLoadGA();
       box.parentNode && box.parentNode.removeChild(box);
-      scheduleFloating(30);
+      if (!GUEST) scheduleFloating(30);
     });
     document.body.appendChild(box);
   }
@@ -1163,7 +1170,7 @@
     injectCss();
     if (!isHome) build();
     injectReadingFont();
-    if (GUEST) return;
+    if (GUEST) { if (HAS_GA) injectConsent(); return; }
     injectWhatsApp();
     injectConsent();
     wireSearchKey();

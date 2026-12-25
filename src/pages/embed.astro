@@ -50,13 +50,13 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
       </div>
       <div class="embed-code-block">
         <div class="embed-code-label">Embed code</div>
-        <pre class="embed-pre"><code id="code-stats">&lt;iframe src="{embedBase}stats/" width="300" height="80" frameborder="0" style="border:none;border-radius:8px;overflow:hidden;"&gt;&lt;/iframe&gt;</code></pre>
+        <pre class="embed-pre"><code id="code-stats">&lt;iframe src="{embedBase}stats/" width="300" height="80" frameborder="0" style="border:none;border-radius: 0;overflow:hidden;"&gt;&lt;/iframe&gt;</code></pre>
         <button class="embed-copy-btn" data-target="code-stats">Copy</button>
       </div>
       <div class="embed-preview-wrap">
         <div class="embed-preview-label">Live preview</div>
         <div class="embed-preview" style="max-width:320px;">
-          <iframe title="Policy statistics widget preview" src={`${base}embed/stats/`} width="300" height="80" frameborder="0" style="border:none;border-radius:8px;overflow:hidden;"></iframe>
+          <iframe title="Policy statistics widget preview" src={`${base}embed/stats/`} width="300" height="80" frameborder="0" style="border:none;border-radius: 0;overflow:hidden;"></iframe>
         </div>
       </div>
     </div>
@@ -90,13 +90,13 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
       </div>
       <div class="embed-code-block">
         <div class="embed-code-label">Embed code</div>
-        <pre class="embed-pre"><code id="code-feed">&lt;iframe src="{embedBase}feed/" width="400" height="300" frameborder="0" style="border:none;border-radius:8px;overflow:hidden;"&gt;&lt;/iframe&gt;</code></pre>
+        <pre class="embed-pre"><code id="code-feed">&lt;iframe src="{embedBase}feed/" width="400" height="300" frameborder="0" style="border:none;border-radius: 0;overflow:hidden;"&gt;&lt;/iframe&gt;</code></pre>
         <button class="embed-copy-btn" data-target="code-feed">Copy</button>
       </div>
       <div class="embed-preview-wrap">
         <div class="embed-preview-label">Live preview</div>
         <div class="embed-preview" id="feed-preview-container" style="max-width:420px;">
-          <iframe id="feed-preview-iframe" title="Policy feed widget preview" src={`${base}embed/feed/`} width="400" height="300" frameborder="0" style="border:none;border-radius:8px;overflow:hidden;"></iframe>
+          <iframe id="feed-preview-iframe" title="Policy feed widget preview" src={`${base}embed/feed/`} width="400" height="300" frameborder="0" style="border:none;border-radius: 0;overflow:hidden;"></iframe>
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
       const embedBase = 'https://policydhara.impactmojo.in/embed/';
       const localBase = feedIframe.src.split('/embed/feed/')[0] + '/embed/feed/';
 
-      feedCode.textContent = `<iframe title="PolicyDhara policy feed" src="${embedBase}feed/${path}${qs}" width="400" height="300" frameborder="0" style="border:none;border-radius:8px;overflow:hidden;"></iframe>`;
+      feedCode.textContent = `<iframe title="PolicyDhara policy feed" src="${embedBase}feed/${path}${qs}" width="400" height="300" frameborder="0" style="border:none;border-radius: 0;overflow:hidden;"></iframe>`;
       feedIframe.src = `${localBase}${path}${qs}`;
     }
 
@@ -254,7 +254,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
   }
   .embed-stat-num {
     display: block;
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text);
@@ -287,7 +287,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
     height: 36px;
     border-radius: 50%;
     background: var(--color-accent-fill);
-    color: #fff;
+    color: var(--color-on-fill);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -297,7 +297,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
     margin-top: 2px;
   }
   .embed-section h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -312,7 +312,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
   .embed-desc code {
     background: var(--color-bg-alt);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 0;
     font-size: 0.75rem;
   }
 
@@ -325,7 +325,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
   .embed-spec {
     font-size: 0.6875rem;
     padding: 3px 10px;
-    border-radius: 20px;
+    border-radius: 0;
     background: var(--color-bg-alt);
     color: var(--color-text-muted);
     font-weight: 500;
@@ -387,7 +387,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
     font-family: inherit;
     font-weight: 600;
     background: var(--color-accent-fill);
-    color: #fff;
+    color: var(--color-on-fill);
     border: none;
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -448,7 +448,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
   .embed-attr-row code {
     background: var(--color-bg-alt);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 0;
     font-size: 0.7rem;
   }
 
@@ -478,7 +478,7 @@ const sectorList = Object.entries(meta.sector_counts).sort(([,a], [,b]) => b - a
     font-size: 0.7rem;
     background: var(--color-bg-alt);
     padding: 2px 8px;
-    border-radius: 3px;
+    border-radius: 0;
     color: var(--color-accent);
     font-weight: 600;
   }

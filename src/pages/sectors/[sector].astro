@@ -209,7 +209,7 @@ const fmtDebateDate = (d: string) => {
   }
   .sip-stat { text-align: center; }
   .sip-stat-num {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-text);
@@ -235,7 +235,7 @@ const fmtDebateDate = (d: string) => {
 
   .sip-bars { display: flex; flex-direction: column; gap: 5px; }
   .sip-bar-row { display: flex; align-items: center; gap: 6px; }
-  .sip-bar-dot { width: 6px; height: 6px; border-radius: 2px; flex-shrink: 0; }
+  .sip-bar-dot { width: 6px; height: 6px; border-radius: 0; flex-shrink: 0; }
   .sip-bar-label {
     font-size: 0.75rem;
     text-transform: capitalize;
@@ -247,12 +247,12 @@ const fmtDebateDate = (d: string) => {
     flex: 1;
     height: 6px;
     background: var(--color-bg-alt);
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
   }
   .sip-bar-fill {
     height: 100%;
-    border-radius: 3px;
+    border-radius: 0;
   }
   .sip-bar-count {
     font-size: 0.6875rem;
@@ -270,7 +270,7 @@ const fmtDebateDate = (d: string) => {
   .sip-related-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 
   .section-header h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-text);
@@ -315,7 +315,7 @@ const fmtDebateDate = (d: string) => {
     flex-wrap: wrap;
   }
   .foundations-head h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);

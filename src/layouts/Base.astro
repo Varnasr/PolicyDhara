@@ -23,6 +23,8 @@ const { ogImage } = props;
 const siteTitle = title === 'PolicyDhara' ? 'PolicyDhara | Tracking Indian development policy' : `${title} | PolicyDhara`;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+const here = Astro.url.pathname.slice(base.length).split('/')[0];
+const current = (section: string) => (here === section ? 'page' : undefined);
 const canonicalUrl = Astro.url.href;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://policydhara.impactmojo.in';
 const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
@@ -47,6 +49,8 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
   </script>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/png" sizes="32x32" href={`${base}site-chrome/favicon.png`} />
+  <link rel="apple-touch-icon" href={`${base}site-chrome/logo.png`} />
 
   {/* Open Graph */}
   <meta property="og:title" content={siteTitle} />
@@ -68,27 +72,9 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
 
   {/* Additional SEO */}
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#235789" />
+  <meta name="theme-color" content="#fbfaf6" />
   <meta name="author" content="ImpactMojo" />
   <meta name="keywords" content="India policy tracker, Indian government policies, development policy, PIB, legislation, schemes, budget, parliament, open data, policy analysis" />
-
-  {/* Font loading: preconnect + non-blocking stylesheet, font-display: swap */}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&display=swap"
-  />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&display=swap"
-    media="print"
-    onload="this.media='all'"
-  />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </noscript>
 
   <link rel="alternate" type="application/rss+xml" title="PolicyDhara RSS" href={`${base}rss.xml`} />
   <link rel="sitemap" type="application/xml" href={`${base}sitemap-index.xml`} />
@@ -125,7 +111,7 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
     <div class="container header-inner">
       <a href={base} class="site-logo">
         <div class="logo-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
             <line x1="16" y1="13" x2="8" y2="13"/>
@@ -134,16 +120,16 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
         </div>
         <div>
           <h1>PolicyDhara</h1>
-          <span class="subtitle">by ImpactMojo</span>
+          <span class="subtitle">An ImpactMojo tracker</span>
         </div>
       </a>
       <nav class="header-nav">
         <div class="nav-primary">
-          <a href={base}>Home</a>
-          <a href={`${base}search/`}>Search</a>
-          <a href={`${base}policies/`}>Browse</a>
-          <a href={`${base}sectors/`}>Sectors</a>
-          <a href={`${base}parliament/`}>Parliament</a>
+          <a href={base} aria-current={current('')}>Home</a>
+          <a href={`${base}search/`} aria-current={current('search')}>Search</a>
+          <a href={`${base}policies/`} aria-current={current('policies')}>Browse</a>
+          <a href={`${base}sectors/`} aria-current={current('sectors')}>Sectors</a>
+          <a href={`${base}parliament/`} aria-current={current('parliament')}>Parliament</a>
           <div class="nav-dropdown" id="nav-explore">
             <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
               Explore
@@ -310,8 +296,8 @@ const ogImageUrl = ogImage || `${siteOrigin}${base}og-image.png`;
       <nav class="footer-eco" aria-label="ImpactMojo libraries">
         <span class="footer-eco-label">ImpactMojo libraries</span>
         <a href="https://varnasr.github.io/dev-case-studies/">Case Studies</a>
-        <a href="https://www.impactmojo.in/devdiscourses">Discourses</a>
-        <a href="https://impactlex.netlify.app/">ImpactLex</a>
+        <a href="https://devdiscourses.impactmojo.in/">Discourses</a>
+        <a href="https://www.impactmojo.in/impactlex/">ImpactLex</a>
         <a href={base} class="current" aria-current="page">PolicyDhara</a>
       </nav>
       <p class="footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20policydhara.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20policydhara.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>

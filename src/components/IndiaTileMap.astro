@@ -188,7 +188,7 @@ const H = (MAX_ROW + 1) * (TILE + GAP) + GAP;
     margin-bottom: var(--space-sm);
   }
   .tilemap-title h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1rem;
     font-weight: 600;
     margin: 0 0 2px 0;
@@ -213,7 +213,7 @@ const H = (MAX_ROW + 1) * (TILE + GAP) + GAP;
   .tm-legend-swatch {
     width: 10px;
     height: 10px;
-    border-radius: 2px;
+    border-radius: 0;
   }
   .tilemap-svg-wrap {
     overflow-x: auto;
@@ -249,7 +249,7 @@ const H = (MAX_ROW + 1) * (TILE + GAP) + GAP;
      here so the labels stay legible after scaling. */
   .tm-cell-abbr {
     text-anchor: middle;
-    font-family: 'Libre Franklin', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 20px;
     fill: white;
@@ -258,7 +258,7 @@ const H = (MAX_ROW + 1) * (TILE + GAP) + GAP;
   }
   .tm-cell-count {
     text-anchor: middle;
-    font-family: 'Libre Franklin', system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 16px;
     fill: rgba(255, 255, 255, 0.95);

@@ -207,15 +207,22 @@ Edit the originals in the ImpactMojo repository, run
   www.impactmojo.in.
 - The slot carries `transition:persist="im-bar"`, because the site changes pages
   without a reload and the bar must not be built twice. The site keeps its own
-  design, header and menu, and the D key presses the bar's theme button.
+  header and menu under it, and the D key presses the bar's theme button.
+- The look is the one the other ImpactMojo data sites share: a paper ground,
+  Source Serif 4 headings, Inter for controls, a 2px rule over a section,
+  hairlines inside it, no shadows and no rounded corners. The values in
+  `src/styles/global.css` repeat `css/data-site.css` in the ImpactMojo
+  repository. Fonts are served from `public/site-chrome/fonts`, and the site
+  icon is ImpactMojo's, copied by the same script.
 - `tests/test_shared_bar.py` fails if the slot, a file or the theme key
   goes missing. It was fault-injected.
 
 ## Colour: ink and fill are different tokens
 
 `--color-accent` is a link colour in the light theme and a pale blue in the
-dark one, so white text on it measured 2.14:1. `--color-accent-fill` carries
-white text in both themes and does not change. `--ink-good`, `--ink-bad`,
+dark one, so white text on it measured 2.14:1. A filled control is always
+`--color-accent-fill` with `--color-on-fill`; both flip with the theme (ink on
+paper, then paper on ink), so never write white on the fill. `--ink-good`, `--ink-bad`,
 `--ink-warn`, `--ink-slate` and `--ink-teal` are the text colours for
 status words and flip with the theme; `--type-*` are fills and tints, and a
 badge's text is `color-mix` of the type colour into `--color-text`. Heat-map

@@ -356,7 +356,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
   }
   .parl-stat-num {
     display: block;
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 2rem;
     font-weight: 700;
     color: var(--color-text);
@@ -383,7 +383,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     margin-bottom: var(--space-xl);
   }
   .parl-section h3 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -607,12 +607,12 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     flex: 1;
     height: 12px;
     background: var(--color-bg-alt);
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
   }
   .hist-bar-fill {
     height: 100%;
-    border-radius: 6px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .hist-bills-count {
@@ -670,7 +670,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     gap: 2px;
   }
   .committee-count {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--color-accent);
@@ -763,7 +763,7 @@ const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
     padding: 2px 6px;
     border-radius: var(--radius-sm);
     background: var(--color-accent-fill);
-    color: white;
+    color: var(--color-on-fill);
     text-decoration: none;
   }
   .pdf-link:hover {

@@ -87,7 +87,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
         {/* Top policies */}
         {digest.topPolicies.length > 0 && (
           <div>
-            <h4 style="font-family: 'Fraunces', 'Newsreader', Georgia, serif; font-size: 1rem; margin-bottom: var(--space-md); color: var(--color-text);">
+            <h4 style="font-family: var(--font-serif); font-size: 1rem; margin-bottom: var(--space-md); color: var(--color-text);">
               Top Policy Actions
             </h4>
             <div class="policy-feed">
@@ -138,7 +138,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
   .day-tab.active {
     background: var(--color-accent-fill);
     border-color: var(--color-accent);
-    color: white;
+    color: var(--color-on-fill);
   }
 
   .digest-panel { display: none; }
@@ -159,7 +159,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     box-shadow: var(--shadow-card);
   }
   .digest-stat-num {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-text);
@@ -180,7 +180,7 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     margin-bottom: var(--space-xl);
   }
   .digest-section h4 {
-    font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-size: 1rem;
     font-weight: 700;
     color: var(--color-text);
@@ -202,13 +202,13 @@ const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
     flex: 1;
     height: 6px;
     background: var(--color-bg-alt);
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
   }
   .digest-bar-fill {
     height: 100%;
     background: var(--color-accent);
-    border-radius: 3px;
+    border-radius: 0;
     transition: width 0.3s;
   }
   .digest-bar-count {
