@@ -23,8 +23,8 @@ changes what is searchable. After a build, `dist/_pagefind` should hold about
 sixteen files; an empty or missing one means the site ships with a search box
 that finds nothing, and nothing errors.
 
-Check both numbers after any build that matters: the page count, currently
-2,460, and the presence of the index.
+Check both numbers after any build that matters: the page count (2,049 on
+25 December 2026; it follows the size of the archive), and the presence of the index.
 
 ## The September 2026 dependency upgrade
 
