@@ -191,6 +191,26 @@ banned word, no "not X but Y", no emoji. The baseline is empty. The page formerl
 is still `/landscape/` so links keep working. A count that rises or falls fails; `--update` lowers it and
 refuses to raise it. Policy records are not ours and are not read.
 
+## The top bar and the look come from ImpactMojo
+
+Since 25 December 2026 the page opens with the ImpactMojo top bar. It fills
+`<div class="im-bar-slot" data-im-bar data-theme-key="pd-theme">`; without
+JavaScript the slot shows one link to impactmojo.in. `public/site-chrome/` is a copy.
+Edit the originals in the ImpactMojo repository, run
+`python3 scripts/sync-guest-chrome.py` there, and commit the result here.
+
+- The bar owns the theme and the reading font. It keeps `light`, `dark` or
+  `system` under `pd-theme`, sets `data-theme` on `<html>` and sends `im:theme`.
+  A script in `<head>` that sets the theme before first paint must treat
+  `system` as no choice.
+- Log in always looks signed out here, because the session belongs to
+  www.impactmojo.in.
+- The slot carries `transition:persist="im-bar"`, because the site changes pages
+  without a reload and the bar must not be built twice. The site keeps its own
+  design, header and menu, and the D key presses the bar's theme button.
+- `tests/test_shared_bar.py` fails if the slot, a file or the theme key
+  goes missing. It was fault-injected.
+
 ## Colour: ink and fill are different tokens
 
 `--color-accent` is a link colour in the light theme and a pale blue in the
