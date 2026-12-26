@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in PolicyDhara, please report it responsibly.
 
-**Email:** care@pinpointventures.in
+**Email:** hello@impactmojo.in
 
 **Please do NOT open a public issue for security vulnerabilities.**
 
