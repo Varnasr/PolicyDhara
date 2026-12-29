@@ -4,7 +4,7 @@
     "source": "https://sansad.in",
     "attribution": "Inspired by https://github.com/pranaykotas/parliamentwatch",
     "last_updated": "2026-12-29",
-    "total_reports": 1054,
+    "total_reports": 1063,
     "total_committees": 16,
     "lok_sabha": 18
   },
@@ -13,7 +13,7 @@
       "key": "finance",
       "name": "Finance",
       "sector": "Finance & Economy",
-      "report_count": 193
+      "report_count": 194
     },
     {
       "key": "external_affairs",
@@ -43,7 +43,7 @@
       "key": "energy",
       "name": "Energy",
       "sector": "Energy",
-      "report_count": 76
+      "report_count": 77
     },
     {
       "key": "agriculture",
@@ -55,19 +55,19 @@
       "key": "rural_development",
       "name": "Rural Development and Panchayati Raj",
       "sector": "Rural Development",
-      "report_count": 44
+      "report_count": 46
     },
     {
       "key": "chemicals",
       "name": "Chemicals & Fertilizers",
       "sector": "Science & Innovation",
-      "report_count": 34
+      "report_count": 38
     },
     {
       "key": "coal",
       "name": "Coal, Mines and Steel",
       "sector": "Energy",
-      "report_count": 33
+      "report_count": 34
     },
     {
       "key": "social_justice",
@@ -758,6 +758,62 @@
         "committee_key": "chemicals",
         "committee_name": "Chemicals & Fertilizers",
         "sector": "Science & Innovation",
+        "report_number": 38,
+        "title": "Thirty-eighth Report on Action Taken by the Government on the Observations/Recommendations contained in the Thirty-third Report of the Standing Committee on Chemicals and Fertilizers (Eighteenth Lok Sabha) on ‘Review of Role, functions and duties of National Pharmaceutical Pricing Authority (NPPA) with specific reference to increase in prices of medicines in the Country’ pertaining to the Ministry of Chemicals and Fertilizers (Department of Pharmaceuticals).",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_38.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_38(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "chemicals",
+        "committee_name": "Chemicals & Fertilizers",
+        "sector": "Science & Innovation",
+        "report_number": 37,
+        "title": "Thirty-seventh Report on Action Taken by the Government on the Observations/Recommendations contained in the Thirty-first Report of the Standing Committee on Chemicals and Fertilizers (Eighteenth Lok Sabha) on ‘Review of National Policy on Petrochemicals, 2007’ pertaining to the Ministry of Chemicals and Fertilizers (Department of Chemicals and Petrochemicals)",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_37.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_37(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "chemicals",
+        "committee_name": "Chemicals & Fertilizers",
+        "sector": "Science & Innovation",
+        "report_number": 36,
+        "title": "Thirty-sixth Report on Action Taken by the Government on the Observations/Recommendations contained in the Twenty-ninth Report (18th Lok Sabha) of the Standing Committee on Chemicals and Fertilizers on the subject ‘Evaluation of Implementation of the Fertilizer (Movement Control) Order, 1973’ pertaining to the Ministry of Chemicals and Fertilizers (Department of Fertilizers).",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_36.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_36(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "chemicals",
+        "committee_name": "Chemicals & Fertilizers",
+        "sector": "Science & Innovation",
+        "report_number": 35,
+        "title": "Thirty-fifth Report on Action Taken by the Government on the Observations/Recommendations contained in the Twenty-Eighth Report (18th Lok Sabha) of the Standing Committee on Chemicals and Fertilizers on the subject ‘Alignment of logistics for efficient fertilizer movement and availability at affordable prices during peak season and steps taken to curb forced bundling of unnecessary boosters with essential fertilizers’ pertaining to the Ministry of Chemicals and Fertilizers (Department of Fertilizers).\r\n\r\n",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_35.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Chemicals & Fertilizers/18_Chemicals_And_Fertilizers_35(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "chemicals",
+        "committee_name": "Chemicals & Fertilizers",
+        "sector": "Science & Innovation",
         "report_number": 34,
         "title": "Thirty-Fourth Report on Action Taken by the Government on the Observations/Recommendations contained in the Twenty-third Report of the Standing Committee on Chemicals and Fertilizers (Eighteenth Lok Sabha) on ‘Demands for Grants 2026-27’ pertaining to the Ministry of Chemicals and Fertilizers, Department of Pharmaceuticals. ",
         "presented_in_ls": "06-Aug-2026",
@@ -1232,6 +1288,20 @@
       }
     ],
     "coal": [
+      {
+        "committee_key": "coal",
+        "committee_name": "Coal, Mines and Steel",
+        "sector": "Energy",
+        "report_number": 34,
+        "title": "Thirty Fourth Report on ''Measures to curb Illegal Mining of Minerals and Metals in the Country'' pertaining to the Ministry of Mines.",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Coal, Mines and Steel/18_Coal_Mines_and_Steel_34.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Coal, Mines and Steel/18_Coal_Mines_and_Steel_34(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "coal",
         "committee_name": "Coal, Mines and Steel",
@@ -3042,6 +3112,20 @@
       }
     ],
     "energy": [
+      {
+        "committee_key": "energy",
+        "committee_name": "Energy",
+        "sector": "Energy",
+        "report_number": 15,
+        "title": "Report on action taken by the Government on observations/recommendations contained in the Tenth Report (18th Lok Sabha) on the subject ‘Performance Evaluation of Solar Power Projects in the Country’.",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Energy/18_Energy_15.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Energy/18_Energy_15(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "energy",
         "committee_name": "Energy",
@@ -6490,6 +6574,20 @@
       }
     ],
     "finance": [
+      {
+        "committee_key": "finance",
+        "committee_name": "Finance",
+        "sector": "Finance & Economy",
+        "report_number": 46,
+        "title": "A Study on Virtual Digital Assets (VDAs) and Way Forward",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Finance/18_Finance_46.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Finance/18_Finance_46(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "finance",
         "committee_name": "Finance",
@@ -13544,6 +13642,34 @@
       }
     ],
     "rural_development": [
+      {
+        "committee_key": "rural_development",
+        "committee_name": "Rural Development and Panchayati Raj",
+        "sector": "Rural Development",
+        "report_number": 46,
+        "title": "Action taken on the recommendations contained in the Fortieth Report on “Rural Skilling and Migration: Impact Study of Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY), Deendayal Antyodaya Yojna-National Rural Livelihoods Mission (DAY-NRLM) and Rural Self Employment Training Institutes (RSETIS)” (2025-26) of the Ministry of Rural Development (Department of Rural Development)",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Rural Development and Panchayati Raj/18_Rural_Development_and_Panchayati_Raj_46.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Rural Development and Panchayati Raj/18_Rural_Development_and_Panchayati_Raj_46(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
+      {
+        "committee_key": "rural_development",
+        "committee_name": "Rural Development and Panchayati Raj",
+        "sector": "Rural Development",
+        "report_number": 45,
+        "title": "Action taken on the recommendations contained in the 35th Report (Eighteenth Lok Sabha) on 'Effectiveness of the Implementation of Constitution 73rd Amendment Act with Special Reference to Coordination in Three-Tier System of Panchayat’ (2025-26) pertaining to the Ministry of Panchayati Raj'",
+        "presented_in_ls": "29-Dec-2026",
+        "laid_in_rs": "29-Dec-2026",
+        "presented_to_speaker": null,
+        "pdf_url": "https://sansad.in/getFile/app/lsscommittee/Rural Development and Panchayati Raj/18_Rural_Development_and_Panchayati_Raj_45.pdf?source=app",
+        "pdf_url_hindi": "https://sansad.in/getFile/app/committee_hindi/Rural Development and Panchayati Raj/18_Rural_Development_and_Panchayati_Raj_45(hindi).pdf?source=app",
+        "lok_sabha": 18,
+        "house": "L"
+      },
       {
         "committee_key": "rural_development",
         "committee_name": "Rural Development and Panchayati Raj",
